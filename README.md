@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/logo/lightning-emblem.svg" width="120" alt="LIGHTNING emblem"></p>
+<p align="center"><img src="assets/logo/lightning-logo.webp" width="120" alt="LIGHTNING emblem"></p>
 
 <h1 align="center">LIGHTNING</h1>
 <p align="center"><b>Own the Mountain Road.</b><br>

@@ -1,22 +1,22 @@
 {
  "game": "lightning",
- "version": "5cd19e98849b",
- "totalBytes": 95863930,
+ "version": "8eab6dbb9de4",
+ "totalBytes": 95217786,
  "files": [
   {
    "url": "games/lightning/assets/index-CobbB2bV.js",
-   "bytes": 1870546,
-   "sha256": "18c6e2d3b04674af03454bf724a7edadcdde1885602a66e0145623818d04252e"
+   "bytes": 1870583,
+   "sha256": "16b96f1d275914405f66cb7334833439d58555e8ae812f474245cbb793333416"
   },
   {
    "url": "games/lightning/assets/index-K8qx86WQ.css",
-   "bytes": 48153,
-   "sha256": "00c9c979632e86790957526a44a15fe931967dada8cbe157fcb46d9fbdfd8545"
+   "bytes": 48286,
+   "sha256": "7335a0f0a90d5f92a01c6ae728967daf9fe9c412e6dbfa4e99538c47fa8de48d"
   },
   {
    "url": "games/lightning/index.html",
-   "bytes": 1901,
-   "sha256": "5f1d3c253760bd62e7457106b25ada58af4d002fd00fc080129eaaaef14b9270"
+   "bytes": 1913,
+   "sha256": "61ccdeeb6802842b0bc2b4e489d647a99ae7e9d8ecd471e3f2ec2b2dc709a334"
   },
   {
    "url": "games/lightning/LICENSE",
@@ -30,8 +30,8 @@
   },
   {
    "url": "games/lightning/models/0.car",
-   "bytes": 3005596,
-   "sha256": "939d436e2c6f13562035ba1e2e7f6636535f5175d7de9c5dbf08fcfd785ab4bf"
+   "bytes": 3003696,
+   "sha256": "f0d60eac995719bc28584aff54984429df3288c0ab5f023fd3f633cbf4f0c60c"
   },
   {
    "url": "games/lightning/models/1-lite.car",
@@ -40,8 +40,8 @@
   },
   {
    "url": "games/lightning/models/1.car",
-   "bytes": 3291092,
-   "sha256": "a50e0dc42d5a6a89036bd91f18f09bd6ab1d1442025c64c97ec9f21e0a515b05"
+   "bytes": 3294660,
+   "sha256": "243e975ffb9ee0f10749ca42085132894de331feb9fb4caee290e14e7860dbe6"
   },
   {
    "url": "games/lightning/models/2-lite.car",
@@ -50,8 +50,8 @@
   },
   {
    "url": "games/lightning/models/2.car",
-   "bytes": 2977324,
-   "sha256": "05c014c02d0e5ec3dc4ca85c9b0eb8efba66901a6ef0f92a33c70287f40ca127"
+   "bytes": 2979392,
+   "sha256": "3fcabcf2ecaf0de3583cc76ecd49c25e68ade8246c626f7c15d675d4c349d31d"
   },
   {
    "url": "games/lightning/models/3-lite.car",
@@ -205,48 +205,48 @@
   },
   {
    "url": "games/lightning/plates/1.webp",
-   "bytes": 341892,
-   "sha256": "cd58cb50a4844595ff42db9c902910ab922f0f783ac23a4f0e91e024f8326efd"
+   "bytes": 403148,
+   "sha256": "10a8d65b4eda1ff0e142f096f64947f7655945a4602b06d47806db87fa420a34"
   },
   {
    "url": "games/lightning/plates/2.webp",
-   "bytes": 598690,
-   "sha256": "cfc6d71d04b945e18d5171a97cda830e96c59737f5b9ac72b1e6952578890046"
+   "bytes": 350472,
+   "sha256": "5ee11e0cee774f761927b273ab54614c1fb5158c0a74e4bfcc3ae2cf10f09720"
   },
   {
    "url": "games/lightning/plates/3.webp",
-   "bytes": 375706,
-   "sha256": "1eafc57f2e661a91e580de4af719060596c30a3b58d93df4a1005dcbdbb691b6"
+   "bytes": 244992,
+   "sha256": "d6f083aff82164d1391d0b4ce6b0ce40f4d16c8f7859821cd17a50c4b5de7770"
   },
   {
    "url": "games/lightning/plates/4.webp",
-   "bytes": 442256,
-   "sha256": "6aae8b7cdc99080c3af6afec15ae1ff9e8a193df035a8b0bef07efa0bd44d44c"
+   "bytes": 408240,
+   "sha256": "29a5787266c698f9b16c49d01dc1e15ea8917552faea71e1a9458690ce6762cf"
   },
   {
    "url": "games/lightning/plates/5.webp",
-   "bytes": 460568,
-   "sha256": "eb228a636b9fe95abffe2a17a0046fdda80233cd52d754b2d87453e5cc31671f"
+   "bytes": 227990,
+   "sha256": "d17e9827760c172e8807fa957e5a71efdb3b41fac83ee8784c8c6832cd42e9ee"
   },
   {
    "url": "games/lightning/plates/6.webp",
-   "bytes": 420880,
-   "sha256": "372a0bec97331af5fc78fee9bf0134dd3440c578671d78a31bf50ca68ee5b003"
+   "bytes": 376188,
+   "sha256": "88056d5deb5daadc2b109abbe7a227901bb3daa3ea7f5cd0ebbbebbe8a036621"
   },
   {
    "url": "games/lightning/plates/7.webp",
-   "bytes": 332190,
-   "sha256": "7f3f62ac3cd82f46149e1caedb1556f89bbe072ce6f28a3154baa9d71c807b3e"
+   "bytes": 345558,
+   "sha256": "d05ff9c91480fd20dd17a235e3bcaaad3cfd91e1641568a1473c2627f5be5323"
   },
   {
    "url": "games/lightning/plates/8.webp",
-   "bytes": 323936,
-   "sha256": "3d3b9643399818788e9e8f92c2828f42a391806b406d38186a97f6feb21b90e7"
+   "bytes": 249180,
+   "sha256": "3e7924b4b940acbe6766a3dc5ff8f53765719153833e7e884f142559b51bb989"
   },
   {
    "url": "games/lightning/plates/9.webp",
-   "bytes": 375630,
-   "sha256": "8a3b755d7090a360055f47ec873c53c961f3bcc30433be77aa1bd0c863b39eac"
+   "bytes": 415918,
+   "sha256": "6403098921a64d2aa010b077174fe6c2aa3ca81e0a78857e9abf915be98fb6f3"
   },
   {
    "url": "games/lightning/QR-LICENSE.txt",

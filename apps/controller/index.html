@@ -1,9 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="../../assets/controller.webmanifest"><title>LIGHTNING Controller</title><meta name="description" content="LIGHTNING phone controller. Your laptop is the console, your phone is the controller — no app, no account."><meta name="theme-color" content="#0A0A14"><link rel="icon" href="../../assets/logo/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/logo/favicon-180.png"><link rel="stylesheet" href="../../assets/fonts/fonts.css"><link rel="stylesheet" href="../../src/shared/design-tokens.css"><link rel="stylesheet" href="../../src/controller/controller.css"></head><body class="ctrl-page">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="../../assets/controller.webmanifest"><title>LIGHTNING Controller</title><meta name="description" content="LIGHTNING phone controller. Your laptop is the console, your phone is the controller — no app, no account."><meta name="theme-color" content="#0A0A14"><link rel="icon" href="../../assets/logo/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/logo/favicon-180.png"><link rel="stylesheet" href="../../assets/fonts/fonts.css"><link rel="stylesheet" href="../../src/shared/design-tokens.css"><link rel="stylesheet" href="../../src/controller/controller.css"></head><body class="ctrl-page">
 <section id="controllerView">
 
   <!-- ============================== PORTRAIT HINT ============================== -->
   <div class="rotate-hint" id="rotate">
-    <img class="rotate-mark" src="../../assets/logo/lightning-emblem.svg" width="72" height="72" alt="">
+    <img class="rotate-mark" src="../../assets/logo/lightning-logo.webp" width="72" height="72" alt="">
     <span class="rotate-icon" aria-hidden="true">
       <svg viewBox="0 0 64 64"><rect x="20" y="8" width="24" height="48" rx="6"/><path d="M26 50h12"/><path d="M50 22a22 22 0 0 1 0 20" /></svg>
     </span>
@@ -18,7 +18,7 @@
     <!-- ============================== TOP BAR ============================== -->
     <header class="c-top">
       <div class="c-brand">
-        <img class="c-emblem" src="../../assets/logo/lightning-emblem.svg" width="30" height="30" alt=""><span class="wordmark c-word">LIGHTNING</span>
+        <img class="c-emblem" src="../../assets/logo/lightning-logo.webp" width="30" height="30" alt=""><span class="wordmark c-word">LIGHTNING</span>
         <i class="c-div" aria-hidden="true"></i>
         <span class="c-game">Own the Mountain Road</span>
       </div>
@@ -47,7 +47,7 @@
           <span class="wheel-glow" aria-hidden="true"></span>
           <div class="wheel-rot" id="wheel">
             <img src="../../assets/icons/wheel.svg" alt="" draggable="false">
-            <img class="wheel-g" src="../../assets/logo/lightning-emblem.svg" alt="" aria-hidden="true" draggable="false">
+            <img class="wheel-logo" src="../../assets/logo/lightning-logo.webp" alt="" aria-hidden="true" draggable="false">
           </div>
         </div>
         <button class="tilt-chip" id="tiltChip" type="button" role="switch" aria-checked="false">
@@ -202,5 +202,5 @@
     </div>
   </div>
 
-  </section><div id="joinBox"><div class="joinCard"><img src="../../assets/logo/lightning-emblem.svg" alt="LIGHTNING" draggable="false"><b>Enter the laptop pairing code</b><p>Or scan the QR code on the laptop with your camera.</p><input id="codeInput" maxlength="4" autocomplete="off" placeholder="ABCD"><button id="codeJoin">Connect</button><p id="joinErr"></p></div></div>
+  </section><div id="joinBox"><div class="joinCard"><img src="../../assets/logo/lightning-logo.webp" alt="LIGHTNING" draggable="false"><b>Enter the laptop pairing code</b><p>Or scan the QR code on the laptop with your camera.</p><input id="codeInput" maxlength="4" autocomplete="off" placeholder="ABCD"><button id="codeJoin">Connect</button><p id="joinErr"></p></div></div>
 <div id="toast"></div><script src="../../assets/vendor/peerjs.min.js"></script><script type="module" src="../../src/controller/main.ts"></script></body></html>

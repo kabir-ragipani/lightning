@@ -1132,5 +1132,7 @@ body {
 .modal-card,.sheet{max-height:94dvh}
 @media (max-height:380px) and (orientation:landscape){.modal-card{padding:14px 18px}}
 .wordmark{font-family:var(--font-display);letter-spacing:.14em}
-.wheel-g{width:32%;height:auto;pointer-events:none}
 .c-emblem{filter:drop-shadow(0 2px 10px rgba(172,49,253,.5))}
+
+/* LIGHTNING hub badge: Kabir logo centred in the wheel hub, spokes/rim untouched */
+.wheel-rot img.wheel-logo{position:absolute;left:50%;top:50%;width:29%;height:auto;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.65)) drop-shadow(0 0 10px rgba(172,49,253,.35))}

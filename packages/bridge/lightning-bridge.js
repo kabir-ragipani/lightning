@@ -1,7 +1,7 @@
 // LIGHTNING bridge for the driving game — the ONLY integration patch inside the game page.
 // Game code/assets are MIT (Leonxlnx, see games/lightning/NOTICE.md); this
 // script is loaded by one added <script> tag in games/lightning/index.html and:
-//   1. Installs a virtual standard-mapping Gamepad (Strada polls
+//   1. Installs a virtual standard-mapping Gamepad (the game polls
 //      navigator.getGamepads() every frame — src/input.js), fed by the laptop console
 //      via postMessage with the phone controller's analog state.
 //   2. Translates discrete phone actions to pad button edges / key events.
@@ -149,7 +149,7 @@
 
 
   // ---- Performance governor (bridge-only, no on-screen diagnostics) ----
-  // Kabir's Bravia test: frame-by-frame even on Low (0.74 scale). Strada's
+  // Kabir's Bravia test: frame-by-frame even on Low (0.74 scale). The game's
   // own adaptive floor is ~0.31-0.69 of a full-size canvas and it reacts
   // slowly, so the bridge caps the canvas CSS size (renderer follows
   // clientWidth) and steps it down until real FPS >= ~24, up when headroom.
