@@ -1,0 +1,57 @@
+# LIGHTNING rename table (Phase 0 audit → applied)
+
+Audit finding: the game has **3 selectable cars** (models `0–2.car`);
+models `3–5-lite.car` are NPC traffic vehicles only. All six LIGHTNING
+names are applied; the three traffic names are internal labels (never
+shown to players), so the selectable garage shows VOLT GT / APEX R /
+BLAZE RS with their real specs.
+
+## Cars
+| Old | New | Where |
+|---|---|---|
+| Corsa 6S (518 hp twin-turbo flat six) | **VOLT GT** | garage, car select, standings, loading plates |
+| Falco R (702 hp NA V10) | **APEX R** | garage, car select, standings, loading plates |
+| Strale 82 (362 hp turbo V6, 1982) | **BLAZE RS** | garage, car select, standings, loading plates |
+| Viaggio Livia Turismo (traffic sedan) | STORM S | internal label |
+| Viaggio Rocca Q4 (traffic SUV) | NOVA X | internal label |
+| Viaggio Borgo Furgone (traffic van) | THUNDER V12 | internal label |
+| Verona (brand prefix in garage/workshop/plates) | LIGHTNING | kickers, plate captions |
+
+## Game / route / places
+| Old | New |
+|---|---|
+| STRADA — Passo Sera (title) | LIGHTNING — Own the Mountain Road |
+| Passo Sera (route) | Passo Fulmine |
+| Lago di Sera | Lago Serena |
+| Bosco Verde | Bosco Alto |
+| San Luca | Santa Luce |
+| Val di Rocca | Val Serena |
+| Passo delle Aquile | Passo Alto |
+| Costa d'Oro | Costa Serena |
+| Punta Stella (finish) | Punta Luce |
+| Rocca dell'Airone | Rocca Serena |
+| Strada brand SVG (boot + menu header) | LIGHTNING L emblem + wordmark |
+| "Strada · Private drive" share title, photo filename | LIGHTNING … |
+
+Sector names were chosen from the road-sign glyph set the game can draw
+(A B C D E I L N O P Q R S T U V + space) — a name outside that set would
+crash sign rendering. Signs shrink/split automatically.
+
+## Deliberately NOT renamed (internal, invisible)
+- Audio worklet class/processor `Verona`/`verona` (registration must match).
+- Storage keys (`strada-passo-sera-1` prefs etc.) — renaming orphans saves.
+- Private-drive datachannel `strada1`, `__stradaFiles` internals.
+- Music track names Afterglow/Highline (also audio filenames).
+- Licence notices: `LICENSE`, `NOTICE.md` credit Leonxlnx / Strada
+  contributors (MIT requirement) and the in-game Credits panel.
+- Loading plate photos (`.webp`) are scenic car photos; captions renamed.
+  Any text baked into the photos themselves was not OCR-verified.
+
+## Traffic density
+Game pref `traffic` is boolean (default on). Density is real via a
+one-line patch to the spawn-spacing function `E0`: spacing is divided by
+`window.__lightningTrafficDensity`, set by the bridge from LIGHTNING
+settings before the bundle loads (Low 0.55×, Medium 1×, High 1.7× cars).
+- The player car's rear badge ("VERONA / FALCO R") and number plate are
+  baked into the 3D model texture — not text, cannot be renamed without
+  re-texturing the model. Visible only in close chase view.

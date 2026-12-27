@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="LIGHTNING emblem, monochrome">
+  <title>LIGHTNING</title>
+  <!-- Single-colour white version for dark surfaces, print and watermarks -->
+  <circle cx="256" cy="256" r="226" fill="none" stroke="#FFFFFF" stroke-width="26"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.65"/>
+  <path fill="#FFFFFF" d="
+    M 334 100 L 302 170 L 250 300 L 182 300 Z
+    M 252 282 L 224 356 L 354 356 L 354 406 L 164 406 L 182 300 Z"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="LIGHTNING emblem">
+  <title>LIGHTNING</title>
+  <defs>
+    <!-- Chrome ring: cyan -> violet -> magenta sweep -->
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#21AFFB"/>
+      <stop offset="28%"  stop-color="#AC31FD"/>
+      <stop offset="55%"  stop-color="#AD1CFB"/>
+      <stop offset="78%"  stop-color="#AC31FD"/>
+      <stop offset="100%" stop-color="#21AFFB"/>
+    </linearGradient>
+    <!-- Bolt-L body; userSpace so the two subpaths share one seamless gradient -->
+    <linearGradient id="bolt" gradientUnits="userSpaceOnUse" x1="230" y1="40" x2="330" y2="420">
+      <stop offset="0%"   stop-color="#21AFFB"/>
+      <stop offset="45%"  stop-color="#AC31FD"/>
+      <stop offset="100%" stop-color="#AD1CFB"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer chrome/gradient ring -->
+  <circle cx="256" cy="256" r="226" fill="none" stroke="url(#ring)" stroke-width="26"/>
+  <!-- Thin inner pinstripe ring -->
+  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#ring)" stroke-width="4" opacity="0.65"/>
+
+  <!-- Letter L formed by a sharp lightning bolt, drawn as two overlapping
+       subpaths with one fill: the striking upper blade, and the stem that
+       lands in the horizontal foot of the L. One bold silhouette,
+       readable at 32px, clear of the inner ring on all sides. -->
+  <path fill="url(#bolt)" d="
+    M 334 100 L 302 170 L 250 300 L 182 300 Z
+    M 252 282 L 224 356 L 354 356 L 354 406 L 164 406 L 182 300 Z"/>
+</svg>

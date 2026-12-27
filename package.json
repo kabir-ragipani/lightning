@@ -1,0 +1,43 @@
+{
+  "author": "Kabir Ragipani",
+  "dependencies": {
+    "qrcode-generator": "^1.4.4",
+    "ws": "^8.18.0"
+  },
+  "description": "LIGHTNING \u2014 premium browser racing game. Your laptop is the console, your phone is the controller: QR pairing, low-latency WebRTC phone controls. No app install, no account.",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "playwright-core": "^1.49.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "homepage": "https://kabir-ragipani.github.io/lightning/",
+  "keywords": [
+    "lightning",
+    "racing-game",
+    "browser-game",
+    "phone-controller",
+    "webrtc",
+    "qr-pairing"
+  ],
+  "name": "lightning",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kabir-ragipani/lightning.git"
+  },
+  "scripts": {
+    "build": "node scripts/gen-game-manifest.mjs && tsc --noEmit && vite build && node scripts/copy-static.mjs",
+    "deploy:pages": "npm run build && node scripts/deploy-pages.mjs",
+    "dev": "vite",
+    "lint": "node --check packages/bridge/lightning-bridge.js && node --check sw.js",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:e2e": "node tests/lightning-e2e.mjs",
+    "typecheck": "tsc --noEmit",
+    "start": "node server/server.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

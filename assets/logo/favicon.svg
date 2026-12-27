@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LIGHTNING favicon">
+  <title>LIGHTNING</title>
+  <defs>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#21AFFB"/>
+      <stop offset="55%"  stop-color="#AC31FD"/>
+      <stop offset="100%" stop-color="#AD1CFB"/>
+    </linearGradient>
+    <linearGradient id="bolt" gradientUnits="userSpaceOnUse" x1="28.8" y1="5" x2="41.3" y2="52.5">
+      <stop offset="0%"   stop-color="#21AFFB"/>
+      <stop offset="100%" stop-color="#AD1CFB"/>
+    </linearGradient>
+  </defs>
+  <!-- Simplified for 16px: one thick ring (no pinstripe), extra-bold
+       bolt-L silhouette. Dark disc keeps it legible on both light and
+       dark browser chrome. -->
+  <circle cx="32" cy="32" r="30" fill="#0A0A14"/>
+  <circle cx="32" cy="32" r="27" fill="none" stroke="url(#ring)" stroke-width="5.5"/>
+  <path fill="url(#bolt)" d="
+    M 41.8 12.5 L 37.8 21.3 L 31.3 37.5 L 22.8 37.5 Z
+    M 31.5 35.3 L 28 44.5 L 44.3 44.5 L 44.3 50.8 L 20.5 50.8 L 22.8 37.5 Z"/>
+</svg>
