@@ -22,10 +22,16 @@
         <span class="c-game" id="carName">Passo Volta · Free controller</span>
       </div>
 
-      <button class="controls-pill" id="controlsBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="panel">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-        <span>Controls</span>
-      </button>
+      <div class="c-center">
+        <button class="controls-pill" id="controlsBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="panel">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          <span>Controls</span>
+        </button>
+        <button class="recover-btn" id="recoverBtn" type="button" data-act="recover" aria-label="Recover car (R)">
+          <span class="recover-r" aria-hidden="true">R</span>
+          <span class="recover-label">Recover</span>
+        </button>
+      </div>
 
       <div class="c-right">
         <button class="c-icon" id="tuneBtn" type="button" aria-label="Controller setup" aria-haspopup="dialog" aria-expanded="false" aria-controls="tuneSheet">

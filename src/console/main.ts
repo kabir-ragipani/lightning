@@ -9,12 +9,12 @@ import { decodeState } from '../shared/protocol';
 import { ICE_CONFIG } from '../shared/ice';
 import { Relay, relayTopic } from '../shared/relay';
 const $ = (id: string): any => document.getElementById(id);
-const VERSION = '2026-12-28.5';
+const VERSION = '2026-12-28.6';
 // 4 selectable cars (0-2 originals + 3 TEMPEST R); models 3-5 lite are NPC traffic.
 // Thumbnails are real in-game garage captures (docs/screenshots/CAPTURE.md).
 const CARS = [
-  { id: 0, index: '01', name: 'VOLT GT', art: 'volt', cls: 'Twin-turbo flat six', hp: 518, top: 305, desc: 'Balanced and confident — the perfect first drive.' },
-  { id: 1, index: '02', name: 'APEX R', art: 'apex', cls: 'Naturally aspirated V10', hp: 702, top: 335, desc: 'Sharp steering, huge grip, respect required.' },
+  { id: 1, index: '01', name: 'APEX R', art: 'apex', cls: 'Naturally aspirated V10', hp: 702, top: 335, desc: 'Sharp steering, huge grip, respect required.' },
+  { id: 0, index: '02', name: 'VOLT GT', art: 'volt', cls: 'Twin-turbo flat six', hp: 518, top: 305, desc: 'Balanced and confident — the perfect first drive.' },
   { id: 2, index: '03', name: 'BLAZE RS', art: 'blaze', cls: 'Turbocharged V6', hp: 362, top: 278, desc: 'Lightweight 1982 classic — made for handbrake turns.' },
   { id: 3, index: '04', name: 'TEMPEST R', art: 'tempest', cls: 'Tempest V8 coupe', hp: 790, top: 362, desc: 'Fastest car in LIGHTNING, with extra-smooth control.', tag: 'Fastest' },
 ];
@@ -22,11 +22,11 @@ const MODES: Record<string, string> = { drive: 'Free drive', race: 'Grand Prix',
 type GameMode = 'drive' | 'race' | 'trial';
 interface Settings { quality: string; traffic: string; sound: string; steer: number; car: number; mode: GameMode }
 function loadSettings(): Settings {
-  const base: Settings = { quality: 'auto', traffic: 'medium', sound: 'on', steer: 1, car: 0, mode: 'drive' };
+  const base: Settings = { quality: 'auto', traffic: 'medium', sound: 'on', steer: 1, car: 1, mode: 'drive' };
   try {
     const saved = { ...base, ...JSON.parse(localStorage.getItem('lightning:settings') || '{}') };
     if (!(saved.mode in MODES)) saved.mode = 'drive';
-    if (!CARS.some((c) => c.id === Number(saved.car))) saved.car = 0;
+    if (!CARS.some((c) => c.id === Number(saved.car))) saved.car = 1;
     return saved;
   } catch {
     return base;
@@ -100,7 +100,7 @@ function renderRail() {
         <span class="car-specs"><b>${c.hp}</b> hp<i></i><b>${c.top}</b> km/h</span></span>
     </button>`;
   }).join('');
-  const cur = CARS[settings.car];
+  const cur = CARS.find((c) => c.id === settings.car) || CARS[0];
   const hint = $('carHint');
   if (hint) hint.textContent = `${cur.name} · ${cur.hp} hp · ${cur.top} km/h`;
 }
@@ -135,7 +135,7 @@ function selectCar(id: number) {
   sendCarToPhone();
   renderRail();
   renderGarage();
-  toast(`${CARS[id].name} selected`);
+  toast(`${(CARS.find((c) => c.id === id) || CARS[0]).name} selected`);
 }
 function bindCars() {
   document.querySelectorAll('[data-car]').forEach((b: any) =>
@@ -237,7 +237,7 @@ function setPhoneStatus(c: any) {
 }
 function consoleStatus(msg: any) { const el = $('pairStatus'); if (el) el.innerHTML = msg; }
 function showQR(url: any, code: any) {
-  S.url = url + (url.includes('?') ? '&' : '?') + 'car=' + encodeURIComponent(CARS[settings.car].name);
+  S.url = url + (url.includes('?') ? '&' : '?') + 'car=' + encodeURIComponent((CARS.find((c) => c.id === settings.car) || CARS[0]).name);
   S.code = code;
   url = S.url;
   const qr = qrcode(0, 'M');
@@ -659,7 +659,7 @@ function playInstant() {
   launchGame();
 }
 function sendCarToPhone() {
-  const name = CARS[settings.car].name;
+  const name = (CARS.find((c) => c.id === settings.car) || CARS[0]).name;
   try { peerConn?.send({ type: 'car', name }); } catch {}
   relaySend({ k: 'car', name }, 1);
 }

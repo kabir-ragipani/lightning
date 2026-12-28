@@ -16,7 +16,7 @@ const lapCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }
 const phCtx = await browser.newContext({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
 await lapCtx.addInitScript(() => {
   try {
-    localStorage.setItem('lightning:settings', JSON.stringify({ quality: 'low', traffic: 'high', sound: 'off', steer: 1, car: 3 }));
+    localStorage.setItem('lightning:settings', JSON.stringify({ quality: 'low', traffic: 'high', sound: 'off', steer: 1 }));
   } catch {}
 });
 const lap = await lapCtx.newPage(), ph = await phCtx.newPage();
@@ -41,13 +41,14 @@ await lap.waitForTimeout(1500);
 await lap.screenshot({ path: out + '/laptop-homepage.png' });
 check('homepage-no-game-download', gameReqs.length === 0, `gameReqs=${gameReqs.length}`);
 check('homepage-branding', (await lap.evaluate(() => document.body.innerText)).includes('LIGHTNING'));
-check('version-stamp', (await lap.evaluate(() => document.getElementById('versionStamp').textContent)).includes('2026-12-28.5'));
+check('version-stamp', (await lap.evaluate(() => document.getElementById('versionStamp').textContent)).includes('2026-12-28.6'));
 // cars panel
 await lap.click('[data-open="carsPanel"]');
 await lap.waitForTimeout(500);
 await lap.screenshot({ path: out + '/laptop-cars.png' });
 const carsText = await lap.evaluate(() => document.getElementById('carGrid').innerText);
 check('cars-renamed', ['VOLT GT', 'APEX R', 'BLAZE RS', 'TEMPEST R'].every((n) => carsText.includes(n)), carsText.replace(/\n/g, ' | ').slice(0, 160));
+check('apex-first-default', carsText.trimStart().startsWith('01') && carsText.indexOf('APEX R') < carsText.indexOf('VOLT GT') && await lap.evaluate(() => document.querySelector('#carGrid .car-card')?.classList.contains('is-on') && document.querySelector('#carGrid .car-card')?.dataset.car === '1'));
 await lap.click('#carsPanel [data-close]');
 // Play -> QR
 const pairStart = Date.now();
@@ -65,13 +66,21 @@ log('scan-to-connected ms', Date.now() - pairStart, 'transport', await ph.evalua
 check('phone-connected', true);
 check('phone-no-game-download', phoneGameReqs.length === 0, `phoneGameReqs=${phoneGameReqs.length}`);
 await ph.screenshot({ path: out + '/phone-controller.png' });
+// R recover button: top-middle, immediately right of Controls
+const rGeo = await ph.evaluate(() => {
+  const c = document.getElementById('controlsBtn').getBoundingClientRect();
+  const r = document.getElementById('recoverBtn').getBoundingClientRect();
+  return { cx: c.x, cw: c.width, rx: r.x, rw: r.width, rh: r.height, cy: c.y, ry: r.y, vw: innerWidth };
+});
+log('R button geometry', JSON.stringify(rGeo));
+check('recover-r-beside-controls', rGeo.rx > rGeo.cx + rGeo.cw && rGeo.rx - (rGeo.cx + rGeo.cw) < 16 && Math.abs(rGeo.ry - rGeo.cy) < 4 && rGeo.rh >= 34);
 await lap.waitForFunction(() => window.__lightning.gameOpen, null, { timeout: 15000 });
 check('game-opens-on-laptop', true);
 await lap.screenshot({ path: out + '/laptop-game-loading.png' }).catch(() => {});
 await lap.waitForFunction(() => window.__lightning.gameReady, null, { timeout: 420000 });
 log('game ready ms since launch', await lap.evaluate(() => Math.round(window.__lightning.loadMs)));
 check('game-ready', true);
-check('traffic-seeded-on', await lap.evaluate(() => window.__lightning.seededPrefs?.traffic === true),
+check('traffic-seeded-on', await lap.evaluate(() => window.__lightning.seededPrefs?.traffic === true && window.__lightning.seededPrefs?.car === 1),
   JSON.stringify(await lap.evaluate(() => window.__lightning.seededPrefs)));
 await lap.waitForTimeout(2500);
 // untouched steer = 0
@@ -131,6 +140,10 @@ const multi = await ph.evaluate(async () => {
 log('multi-touch state', JSON.stringify(multi));
 check('multi-touch-simultaneous', multi.st.throttle > 0.8 && (multi.st.buttons & 1) === 1 && Math.abs(multi.st.steer) > 0.3);
 check('multi-touch-lift-isolation', (multi.afterLift & 1) === 1, 'handbrake stayed held after throttle lift');
+// R recover tap sends recover action immediately
+await ph.tap('#recoverBtn');
+await lap.waitForFunction(() => window.__lightning.events.some((e) => e.action === 'recover'), null, { timeout: 30000 }).catch(() => {});
+check('recover-r-tap-event', await lap.evaluate(() => window.__lightning.events.some((e) => e.action === 'recover')));
 // Controls panel: camera, pause, recover, exit
 await ph.tap('#controlsBtn');
 await ph.waitForTimeout(500);
@@ -148,6 +161,46 @@ const pauseEv = await lap.evaluate(() => window.__lightning.events.some((e) => e
 check('pause-event-and-menu', pauseEv, `menuBefore=${menuBefore} menuAfter=${await lap.evaluate(() => window.__lightning.menuOpen)}`);
 await lap.bringToFront();
 await lap.screenshot({ path: out + '/laptop-pause-menu.png', timeout: 60000 }).catch(() => {});
+// Pause -> Change car -> Done button (IGNITION red pill)
+for (let i = 0; i < 3; i++) {
+  const cls = await frame.evaluate(() => document.getElementById('overlay')?.className || '');
+  if (cls.includes('pause')) break;
+  await lap.keyboard.press('Escape');
+  await lap.waitForTimeout(1200);
+}
+await frame.evaluate(() => {
+  const t = [...document.querySelectorAll('#overlay .row, #overlay button')].find((r) => /change car/i.test(r.innerText || ''));
+  t?.click();
+});
+await lap.waitForTimeout(800);
+await lap.keyboard.press('Enter');
+await frame.waitForFunction(() => document.querySelector('#overlay .hints button[data-action="back"]')?.innerText.includes('Done'), null, { timeout: 30000 }).catch(() => {});
+await lap.waitForTimeout(1000);
+const doneStyle = await frame.evaluate(() => {
+  const b = document.querySelector('#overlay .hints button[data-action="back"]');
+  if (!b) return null;
+  const r = b.getBoundingClientRect(), cs = getComputedStyle(b);
+  return { text: b.innerText.replace(/\s+/g, ' '), w: Math.round(r.width), h: Math.round(r.height), radius: cs.borderRadius, bg: cs.backgroundImage, color: cs.color };
+});
+log('Done button', JSON.stringify(doneStyle));
+check('change-car-done-button', !!doneStyle && /Done/.test(doneStyle.text) && doneStyle.h >= 40 && doneStyle.radius !== '0px');
+await lap.screenshot({ path: out + '/laptop-change-car.png', timeout: 120000 }).catch(() => {});
+// Escape/Back from change car returns to pause, then Done click also works
+await lap.keyboard.press('Escape');
+await lap.waitForTimeout(1200);
+const escBack = await frame.evaluate(() => document.getElementById('overlay')?.className || '');
+check('change-car-escape-back', escBack.includes('pause'), escBack);
+await frame.evaluate(() => {
+  const t = [...document.querySelectorAll('#overlay .row, #overlay button')].find((r) => /change car/i.test(r.innerText || ''));
+  t?.click();
+});
+await lap.waitForTimeout(800);
+await lap.keyboard.press('Enter');
+await frame.waitForFunction(() => document.querySelector('#overlay .hints button[data-action="back"]')?.innerText.includes('Done'), null, { timeout: 30000 }).catch(() => {});
+await frame.evaluate(() => document.querySelector('#overlay .hints button[data-action="back"]')?.click());
+await lap.waitForTimeout(1200);
+const doneBack = await frame.evaluate(() => document.getElementById('overlay')?.className || '');
+check('change-car-done-click-back', doneBack.includes('pause'), doneBack);
 await ph.bringToFront();
 await ph.tap('#controlsBtn'); await ph.waitForTimeout(400);
 await ph.evaluate(() => { const s = document.getElementById('panelScroll'); s.scrollTop = s.scrollHeight; });

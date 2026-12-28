@@ -10,7 +10,10 @@ Free browser racing — red, black, white. Phone steering wheel is free too.</p>
 
 ![LIGHTNING homepage](docs/homepage-1280x720.jpg)
 
-**Version 2026-12-28.5 — "IGNITION" redesign.** A 24 km mountain route
+**Version 2026-12-28.6** — Done button fixed (red IGNITION pill in
+pause → Change car) and an always-visible red **R Recover** button on
+the phone controller, right beside Controls at the top. Based on
+2026-12-28.5 "IGNITION" redesign. A 24 km mountain route
 (Laco Seren → Capo Volta), four cars including the violet **TEMPEST R**,
 live traffic, four modes, and an optional free phone steering wheel.
 Press Play and drive instantly with keyboard or touch.

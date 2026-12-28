@@ -229,11 +229,69 @@ kbd {
 #overlay .panel .row .end { color: var(--ln-muted); }
 #overlay .panel .row.selected .end { color: #fff; }
 
-/* Hint bar */
-#overlay:not(.photo) .hints { color: rgba(255, 255, 255, 0.72); }
-#overlay:not(.photo) .hints kbd { border-color: rgba(255, 255, 255, 0.5); }
-#overlay:not(.photo) .hints button { background: rgba(10, 10, 11, 0.8); border-color: rgba(255, 255, 255, 0.24); color: #fff; }
-#overlay:not(.photo) .hints button[data-action="back"] { background: #f5f5f3; color: #0a0a0b; }
+/* Hint bar — one pill system; Done/Back is the red primary action */
+#overlay:not(.photo) .hints { color: rgba(255, 255, 255, 0.72); align-items: center; }
+#overlay:not(.photo) .hints button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-height: 44px;
+  padding: 0 1.05em;
+  border-radius: 999px;
+  background: rgba(10, 10, 11, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: transform 130ms ease, background 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+#overlay:not(.photo) .hints button:hover {
+  background: rgba(24, 24, 26, 0.92);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+#overlay:not(.photo) .hints button:active { transform: scale(0.96); }
+#overlay:not(.photo) .hints button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+#overlay:not(.photo) .hints kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2em;
+  padding: 0.28em 0.5em;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-bottom-width: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 0.88em;
+  font-weight: 700;
+  line-height: 1;
+}
+#overlay:not(.photo) .hints button[data-action="back"] {
+  background: linear-gradient(180deg, var(--ln-hot) 0%, var(--ln-red) 100%);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-weight: 800;
+  padding: 0 1.25em;
+  box-shadow: 0 14px 30px -12px rgba(225, 6, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+#overlay:not(.photo) .hints button[data-action="back"]:hover {
+  background: linear-gradient(180deg, var(--ln-bright) 0%, var(--ln-hot) 100%);
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #fff;
+}
+#overlay:not(.photo) .hints button[data-action="back"] kbd {
+  background: #050505;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
 
 /* Generic list rows used by garage, route, race and trial pages */
 #overlay .row:before {

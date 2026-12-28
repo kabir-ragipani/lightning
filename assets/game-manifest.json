@@ -1,7 +1,7 @@
 {
  "game": "lightning",
- "version": "229631c4404a",
- "totalBytes": 66170236,
+ "version": "e94bdcc8d695",
+ "totalBytes": 66171969,
  "files": [
   {
    "url": "games/lightning/assets/index-CobbB2bV.js",
@@ -15,8 +15,8 @@
   },
   {
    "url": "games/lightning/assets/lightning-ui.css",
-   "bytes": 12011,
-   "sha256": "2697a65367a59c43b815ed9b9544fe2e12229e6fc47474742112a9bbbf10fd0b"
+   "bytes": 13744,
+   "sha256": "900c3bdc6df44ea1986aa191a8a357339a4bff73bba695f9dadf31059ce60cb3"
   },
   {
    "url": "games/lightning/index.html",
