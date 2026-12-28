@@ -41,17 +41,17 @@ await lap.waitForTimeout(1500);
 await lap.screenshot({ path: out + '/laptop-homepage.png' });
 check('homepage-no-game-download', gameReqs.length === 0, `gameReqs=${gameReqs.length}`);
 check('homepage-branding', (await lap.evaluate(() => document.body.innerText)).includes('LIGHTNING'));
-check('version-stamp', (await lap.evaluate(() => document.getElementById('versionStamp').textContent)).includes('2026-12-28.3'));
+check('version-stamp', (await lap.evaluate(() => document.getElementById('versionStamp').textContent)).includes('2026-12-28.4'));
 // cars panel
 await lap.click('[data-open="carsPanel"]');
 await lap.waitForTimeout(500);
 await lap.screenshot({ path: out + '/laptop-cars.png' });
 const carsText = await lap.evaluate(() => document.getElementById('carGrid').innerText);
-check('cars-renamed', ['VOLT GT', 'APEX R', 'BLAZE RS', 'McQUEEN 95'].every((n) => carsText.includes(n)), carsText.replace(/\n/g, ' | ').slice(0, 160));
+check('cars-renamed', ['VOLT GT', 'APEX R', 'BLAZE RS', 'TEMPEST R'].every((n) => carsText.includes(n)), carsText.replace(/\n/g, ' | ').slice(0, 160));
 await lap.click('#carsPanel [data-close]');
 // Play -> QR
 const pairStart = Date.now();
-await lap.click('#playBtn');
+await lap.click('#phoneBtn');
 await lap.waitForFunction(() => window.__lightning?.url, null, { timeout: 15000 });
 await lap.waitForTimeout(500);
 await lap.screenshot({ path: out + '/laptop-qr-pairing.png' });

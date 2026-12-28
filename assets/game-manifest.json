@@ -1,12 +1,12 @@
 {
  "game": "lightning",
- "version": "180caa5437ef",
- "totalBytes": 96941391,
+ "version": "299a5ff4dc38",
+ "totalBytes": 73645897,
  "files": [
   {
    "url": "games/lightning/assets/index-CobbB2bV.js",
-   "bytes": 1875071,
-   "sha256": "fe1dddd1d78a1568ca52d334bd07fe70fe8cb9f4acf0937ab4f7585d2c3effaf"
+   "bytes": 1873540,
+   "sha256": "56c3b464bf596eece481196f2067829eb359f9d09f78109f31915db8b25548d4"
   },
   {
    "url": "games/lightning/assets/index-K8qx86WQ.css",
@@ -274,14 +274,14 @@
    "sha256": "18b3a06dc330f76b87c3752fbb02e6b09d20988d79f309d6cea37bbc1b0494bf"
   },
   {
-   "url": "games/lightning/surface/bark.png",
-   "bytes": 2913339,
-   "sha256": "6abbf7095b783b932b5d34e36a0ba09f1cb460e505414c02ed5441b4e82b505f"
+   "url": "games/lightning/surface/bark.webp",
+   "bytes": 646270,
+   "sha256": "d2b830d1bc8c3bbf87121d54d0c56fd7123d822f0225100760d2f58601799f5d"
   },
   {
-   "url": "games/lightning/surface/beads.png",
-   "bytes": 2864589,
-   "sha256": "ea2d7e2825193713c7ac922c3387bd8ac4ef2c207d4fdbf27420ce94d1ff5e63"
+   "url": "games/lightning/surface/beads.webp",
+   "bytes": 1389684,
+   "sha256": "bc33b79953618cba982e96c50d460418d3436b063697f24dbb02948276ed26f8"
   },
   {
    "url": "games/lightning/surface/bosco.bin",
@@ -290,8 +290,8 @@
   },
   {
    "url": "games/lightning/surface/botany.webp",
-   "bytes": 4133100,
-   "sha256": "70aff7b4198d4e4abb2e020b850f135ac80bca95c00e4c5c18ca9f4510ea013d"
+   "bytes": 1155646,
+   "sha256": "108983f35ef94c3361d6d419bcea20ff965772ece7a19b2f130c82e28499a6f3"
   },
   {
    "url": "games/lightning/surface/bridges.webp",
@@ -299,24 +299,24 @@
    "sha256": "adb663c746e2e4387858371faf568ddbdde941c7ebd0f1ddb0af9a950ddfc4fe"
   },
   {
-   "url": "games/lightning/surface/chip.png",
-   "bytes": 3736130,
-   "sha256": "2f63f9f55971623bfcadf13e2659e5fe627681385f0614b4220077d8731780a4"
+   "url": "games/lightning/surface/chip.webp",
+   "bytes": 1294818,
+   "sha256": "97debacad106f75b34940f06904dba7340916be04d5af27caf6aaf5cde4f7db9"
   },
   {
-   "url": "games/lightning/surface/fields.png",
-   "bytes": 2207559,
-   "sha256": "4f8f18b10baac8547a00a6efb925b994b4421353558d5c56450fa531947400a0"
+   "url": "games/lightning/surface/fields.webp",
+   "bytes": 688660,
+   "sha256": "7552f21752ea401253335f667b8bb550ada173e8f0e80f193642b2d5ab06811f"
   },
   {
    "url": "games/lightning/surface/forte.webp",
-   "bytes": 1232304,
-   "sha256": "8c2f17a98a13e5120f062f27a09eccd23648835c692897f849b673e03b935f4c"
+   "bytes": 1127654,
+   "sha256": "c9968430182de06f6b94233acd1a62fe1fe6699131a2eb80f1d0ab677fca0355"
   },
   {
-   "url": "games/lightning/surface/groves.png",
-   "bytes": 3192830,
-   "sha256": "6a43c519114864eca61763491cce3dce037d2051f4d23dd4e5925a912c6e99c1"
+   "url": "games/lightning/surface/groves.webp",
+   "bytes": 1260654,
+   "sha256": "73680507859addd0ffb8b9f629eb49d1067c6ac2d4f3aaf453d819d5aeaa60e7"
   },
   {
    "url": "games/lightning/surface/luce.webp",
@@ -334,19 +334,19 @@
    "sha256": "09321bf7febf72ca90d8395597e555547e473f6f800bdd591f208fa59f1fd973"
   },
   {
-   "url": "games/lightning/surface/schist.png",
-   "bytes": 3072313,
-   "sha256": "001222c6901fa488d9385abe581d6f30c6b624606a3b2a40458e4c5fd83222d8"
+   "url": "games/lightning/surface/schist.webp",
+   "bytes": 949422,
+   "sha256": "67655ecd1d867a4e42509d2133abc8868b8381ada01c9f5771c435107f124e9c"
   },
   {
-   "url": "games/lightning/surface/slate.png",
-   "bytes": 7292413,
-   "sha256": "d0a37b7be37c136bcf3a5ba6a1c1e44366013330dc3316d332cf67b208b48651"
+   "url": "games/lightning/surface/slate.webp",
+   "bytes": 2820934,
+   "sha256": "62a4b04a430bf87e68ff3e4754b5a0f5287def1fd3ad0a0f3d6dfe3d7ba41366"
   },
   {
    "url": "games/lightning/surface/stella.webp",
-   "bytes": 1313092,
-   "sha256": "f6a6fb664e32ca7cefc08ecf547813c1f92d2e4513a85328db1299475d5c3925"
+   "bytes": 757302,
+   "sha256": "f3a59566cb4ce770b3c8ef4001800cdfe837eef43bfd768e6b414cbbdf895f06"
   },
   {
    "url": "games/lightning/surface/tramonto.webp",
@@ -355,8 +355,8 @@
   },
   {
    "url": "games/lightning/surface/treeline.webp",
-   "bytes": 2222506,
-   "sha256": "528e20b06a9d1e6bd6bf5a5395edd6756eb0bbb795c3f2e87fbecc1c9c20678d"
+   "bytes": 1295834,
+   "sha256": "3ae15609397e8cc8a88ecc4aae8c213a37e478b5d3e4c336b7bb86f007075bb6"
   },
   {
    "url": "games/lightning/surface/tunnels.webp",
@@ -369,9 +369,9 @@
    "sha256": "8f685865ef50c897cb21561750057f962f782c13a71dd06b426a7de9771902ee"
   },
   {
-   "url": "games/lightning/surface/weather.png",
-   "bytes": 2615114,
-   "sha256": "a6cbc92c56cc648b5fcb3999c14c18d5b94d074b27d7894c6ccdd3716224a7d1"
+   "url": "games/lightning/surface/weather.webp",
+   "bytes": 114448,
+   "sha256": "8228881a7b6d3a49d012bf6d370fbe9c8057bdee2e36d944ac095c899c824ab0"
   },
   {
    "url": "games/lightning/THREE-LICENSE.txt",

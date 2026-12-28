@@ -199,3 +199,13 @@ body.console-page {
 @media (prefers-reduced-motion: reduce) {
   .hero-bg, .hero, .pair-card, .panel-card { animation: none; }
 }
+/* Instant play first; free phone controller is a secondary suggestion. */
+.play-btn { padding: 22px 58px; font-size: 25px; }
+.touch-controls { position:absolute; inset:auto 0 0 0; z-index:45; display:none; justify-content:space-between; padding:0 18px calc(18px + env(safe-area-inset-bottom)); pointer-events:none; }
+body.playing.touch-device .touch-controls, body.playing.show-touch .touch-controls { display:flex; }
+.touch-controls button { pointer-events:auto; touch-action:none; user-select:none; -webkit-user-select:none; border:1px solid rgba(255,255,255,.35); background:rgba(10,10,20,.55); color:#fff; backdrop-filter:blur(8px); font:900 16px var(--font-ui); }
+.touch-left,.touch-right{display:flex;gap:12px;align-items:flex-end}
+.touch-left button{width:76px;height:76px;border-radius:50%;font-size:28px}
+.touch-right button{width:76px;height:96px;border-radius:20px}
+.touch-right [data-touch="throttle"]{height:124px;background:rgba(80,20,140,.65)}
+.touch-controls button:active{background:rgba(172,49,253,.75)}

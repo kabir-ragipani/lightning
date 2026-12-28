@@ -56,7 +56,7 @@ settings before the bundle loads (Low 0.55×, Medium 1×, High 1.7× cars).
   baked into the 3D model texture — not text, cannot be renamed without
   re-texturing the model. Visible only in close chase view.
 
-## 2026-12-28.2 — Indian route + McQueen racers + McQUEEN 95 car
+## 2026-12-28.2 — Indian route + Tempest racers + TEMPEST R car
 
 Route: Passo Fulmine → **Lonavala Pass**. Sectors (all drawable in the
 road-sign glyph set A B C D E I L N O P Q R S T U V + space, verified):
@@ -75,20 +75,18 @@ Vellore, EXIT); bridge signs in `bridges.webp`; finish signs in
 `stella.webp` (Calicut / Lighthouse). Building-model ids in
 `villages.bin` keep internal keys (invisible); visible sign art is Indian.
 
-Rival racers: G. Serra → **Lightning McQueen**, L. Riva → **Jackson
-Storm**, N. Bellini → **Cruz Ramirez**, M. Gallo → **Chick Hicks**,
-A. Costa → **Doc Hudson**; when the player drives McQUEEN 95 the
-McQueen bot becomes **Mater** (no duplicate). Time-trial pace rival:
-Jackson Storm. Events: Road race → **Lonavala Grand Prix**, Time trial
+Rival racers: G. Serra → **Kara Voss**, L. Riva → **Reno Serra**, N. Bellini → **Mila Corso**, M. Gallo → **Dante Riva**,
+A. Costa → **Elio Marchetti**; when the player drives TEMPEST R the
+Tempest bot becomes **Nico Falco** (no duplicate). Time-trial pace rival:
+Reno Serra. Events: Road race → **Lonavala Grand Prix**, Time trial
 → **Coorg Hill Climb** (pause-menu item text kept exact per .1 rule).
 
-New 4th car **McQUEEN 95** (carId 3, existing 3 untouched): VOLT coupe
-body cloned to `models/3.car`, shader livery (gloss red, yellow-orange
-bolt, 95 door roundels + roof 95, windshield eyes, McQUEEN rear badge,
-LIGHTNING plate kept, red rims), 790 hp, top speed 362 km/h, own
+New 4th car **TEMPEST R** (carId 3, existing 3 untouched): VOLT coupe
+body cloned to `models/3.car`, shader livery (violet/black/cyan sweep,
+07 door roundels + roof 07, clean rear badge,
+LIGHTNING plate kept, violet rims), 790 hp, top speed 362 km/h, own
 physics (corner 13.4, grip 1.26, brakes .74, lock .462, delivery .055,
-gears to 368). Character names/livery are Disney/Pixar IP — text names
-and original livery only, no Disney/Rust-eze logos or movie art.
+gears to 368). All names/livery are original fictional creations.
 
 ## 2026-12-28.3 — fictional places (Kabir correction, supersedes .2 names)
 
@@ -102,4 +100,17 @@ high pass **Passo Nord**; coast **Riva Seren**; finish cape
 with neutral fictional names (Seren Bakery, Volta Diner, Coffee Bar,
 today's menu, CAFE/DINER roundels, Passo Volta tunnel, Laco Seren
 Bridge, Capo Volta lighthouse). Zero real Indian city names visible.
-McQueen racers + McQUEEN 95 car unchanged.
+Rival racers + TEMPEST R car unchanged.
+
+## 2026-12-28.4 — production fixes (Claude review + Kabir)
+
+- Service-worker fresh-visit hang fixed (undefined `legacy` reference removed).
+- Instant Play first: keyboard + same-device touch in one tab; phone
+  steering wheel is a free optional suggestion, never paid/premium.
+- All third-party character names/livery removed: 4th car is original
+  **TEMPEST R** (violet/black/cyan, 07, no windshield eyes); rivals are
+  original fictional racers. Strada MIT notice kept in Credits/NOTICE.
+- Steering retuned for all cars (more usable lock at speed, faster
+  response, smoother throttle); km/h everywhere.
+- Surface PNG textures converted to WebP q90; initial download measured
+  in the release report. CrazyGames SDK guarded hooks added.

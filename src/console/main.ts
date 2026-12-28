@@ -9,13 +9,13 @@ import { decodeState } from '../shared/protocol';
 import { ICE_CONFIG } from '../shared/ice';
 import { Relay, relayTopic } from '../shared/relay';
 const $ = (id: string): any => document.getElementById(id);
-const VERSION = '2026-12-28.3';
-// 4 selectable cars (0-2 originals + 3 McQUEEN 95); models 3-5 lite are NPC traffic.
+const VERSION = '2026-12-28.4';
+// 4 selectable cars (0-2 originals + 3 TEMPEST R); models 3-5 lite are NPC traffic.
 const CARS = [
   { id: 0, name: 'VOLT GT', cls: 'Twin-turbo flat six · 518 hp', desc: 'Balanced and confident — the perfect first drive up the mountain. Top speed 305 km/h.' },
   { id: 1, name: 'APEX R', cls: 'Naturally aspirated V10 · 702 hp', desc: 'Sharp steering, huge grip, respect required. Top speed 335 km/h.' },
   { id: 2, name: 'BLAZE RS', cls: 'Turbocharged V6 · 362 hp', desc: 'Lightweight 1982 classic — lively rear end, made for handbrake turns. Top speed 278 km/h.' },
-  { id: 3, name: 'McQUEEN 95', cls: 'Lightning stock car V8 · 790 hp · Fastest', desc: 'The red 95. Fastest car in LIGHTNING, with extra-smooth controlling. Top speed 362 km/h.', hero: true },
+  { id: 3, name: 'TEMPEST R', cls: 'Tempest V8 coupe · 790 hp · Fastest', desc: 'Violet 07. Fastest car in LIGHTNING, with extra-smooth controlling. Top speed 362 km/h.', hero: true },
 ];
 interface Settings { quality: string; traffic: string; sound: string; steer: number; car: number }
 function loadSettings(): Settings {
@@ -92,6 +92,7 @@ function renderCars() {
     b.addEventListener('click', () => {
       settings.car = Number(b.dataset.car);
       saveSettings();
+      sendCarToPhone();
       renderCars();
       toast(`${CARS[settings.car].name} selected`);
     }),
@@ -170,21 +171,21 @@ const basePath = location.pathname.replace(/apps\/console\/?(index\.html)?$/, ''
 const controllerBase = `${location.origin}${basePath}apps/controller/`;
 function setPhoneStatus(c: any) {
   S.connected = c;
-  $('phoneTitle').textContent = c ? 'Phone connected' : 'Connect phone';
-  $('phoneSub').textContent = c ? 'Controller ready' : 'Scan on Play to drive';
+  $('phoneTitle').textContent = c ? 'Phone connected' : 'Phone wheel (free)';
+  $('phoneSub').textContent = c ? 'Controller ready' : 'Optional — scan to connect';
   $('phoneState').dataset.connected = String(!!c);
   syncSettingsUI();
 }
 function consoleStatus(msg: any) { const el = $('pairStatus'); if (el) el.innerHTML = msg; }
 function showQR(url: any, code: any) {
-  S.url = url;
+  S.url = url + (url.includes('?') ? '&' : '?') + 'car=' + encodeURIComponent(CARS[settings.car].name);
   S.code = code;
-  $('pairCode').textContent = code;
+  url = S.url;
   const qr = qrcode(0, 'M');
   qr.addData(url);
   qr.make();
   $('qr').innerHTML = qr.createSvgTag({ cellSize: 6, margin: 8 });
-  $('pairStatus').innerHTML = 'Scan QR with your phone — <span class="warn">waiting…</span>';
+  $('pairStatus').innerHTML = 'Free controller — scan QR with your phone — <span class="warn">waiting…</span>';
 }
 function openPairing() {
   closePanels();
@@ -315,6 +316,7 @@ function markConnected(t: any) {
     pausedByFailsafe = false;
     toGame({ type: 'resume' });
   }
+  sendCarToPhone();
   if (!S.gameOpen) {
     clearTimeout(launchTimer);
     launchTimer = setTimeout(launchGame, 300);
@@ -393,6 +395,7 @@ function seedPrefs() {
     if (prefs.sfx === undefined) prefs.sfx = 0.8;
     if (prefs.music === undefined) prefs.music = true;
     prefs.fps = false; // no diagnostics on screen
+    prefs.imperial = false; // km/h everywhere
     if (settings.quality === 'low') { prefs.quality = 1; prefs.dynamic = true; prefs.frameLimit = 1; }
     else if (settings.quality === 'medium') { prefs.quality = 2; prefs.dynamic = true; prefs.frameLimit = 0; }
     else if (settings.quality === 'high') { prefs.quality = 3; prefs.dynamic = false; prefs.frameLimit = 0; }
@@ -416,7 +419,7 @@ function launchGame() {
   $('gameLoading').hidden = false;
   const t0 = performance.now();
   const stages: [number, string, number][] = [
-    [0, 'Phone connected ✓ — starting LIGHTNING…', 10],
+    [0, 'Starting LIGHTNING…', 10],
     [2500, 'Downloading the road, mountains and cars…', 30],
     [9000, 'Building the 24 km route…', 55],
     [20000, 'Still loading — please wait…', 75],
@@ -451,6 +454,7 @@ function closeGame() {
   $('gameFrame').src = 'about:blank';
   $('disconnectBanner').classList.remove('show');
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  cgGameplayStop(); cgMidgameAd();
   toast('Back to LIGHTNING home. Phone stays connected — press Play to drive again.');
 }
 function startGameDownload() {
@@ -462,7 +466,7 @@ function startGameDownload() {
 }
 // Failsafe watchdog: zero inputs after 300 ms silence, auto-pause after 3 s.
 setInterval(() => {
-  if (!S.gameOpen || !S.gameReady || !S.lastInputAt) return;
+  if (!S.gameOpen || !S.gameReady || !S.lastInputAt || !S.connected) return; // keyboard/touch play never auto-pauses
   const age = performance.now() - S.lastInputAt;
   if (age > 300 && !zeroed) zeroInput();
   if (age > 3000 && S.connected && !pausedByFailsafe) {
@@ -496,6 +500,8 @@ addEventListener('message', (ev: any) => {
     $('loadBar').style.width = '100%';
     $('loadPct').textContent = '100';
     setTimeout(() => { $('gameLoading').hidden = true; }, 350);
+    cgLoadingFinished(); cgGameplayStart();
+    try { $('gameFrame').focus(); $('gameFrame').contentWindow?.focus(); } catch {}
   }
   if (m.type === 'game-status') { S.menuOpen = m.menuOpen; S.perf = m; }
 });
@@ -542,8 +548,63 @@ navigator.serviceWorker?.addEventListener?.('message', (e: any) => {
     }
   }
 });
-$('playBtn').addEventListener('click', openPairing);
+$('playBtn').addEventListener('click', playInstant);
+$('phoneBtn')?.addEventListener('click', openPairing);
 $('pairCancel').addEventListener('click', () => $('pairOverlay').classList.remove('open'));
 $('downloadRetry').onclick = () => startGameDownload();
 addEventListener('contextmenu', (e: any) => { if (S.gameOpen) e.preventDefault(); }, { capture: true });
-(window as any).__lightningHome = { openPairing, launchGame, closeGame, applyState, resetSessionSeq };
+
+/* ---- Instant play (keyboard/touch) + free phone controller option ---- */
+function playInstant() {
+  closePanels();
+  startGameDownload();
+  launchGame();
+}
+function sendCarToPhone() {
+  const name = CARS[settings.car].name;
+  try { peerConn?.send({ type: 'car', name }); } catch {}
+  relaySend({ k: 'car', name }, 1);
+}
+// Touch controls (same device): steer left/right + pedals via virtual pad.
+const touchState: any = { left: false, right: false, throttle: false, brake: false, handbrake: false };
+if (matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window)
+  document.body.classList.add('touch-device');
+document.querySelectorAll('[data-touch]').forEach((b: any) => {
+  const k = b.dataset.touch;
+  const on = (e: any) => { e.preventDefault(); touchState[k] = true; sendTouch(); };
+  const off = (e: any) => { e.preventDefault(); touchState[k] = false; sendTouch(); };
+  b.addEventListener('pointerdown', on);
+  b.addEventListener('pointerup', off);
+  b.addEventListener('pointercancel', off);
+  b.addEventListener('pointerleave', off);
+});
+function sendTouch() {
+  if (!S.gameOpen || S.connected) return;
+  toGame({ type: 'input-state', state: {
+    steer: (touchState.right ? 1 : 0) - (touchState.left ? 1 : 0),
+    throttle: touchState.throttle ? 1 : 0,
+    brake: touchState.brake ? 1 : 0,
+    look: 0, buttons: touchState.handbrake ? 1 : 0,
+  }});
+}
+setInterval(sendTouch, 50);
+/* ---- CrazyGames SDK (guarded: no-op standalone / GitHub Pages) ---- */
+const CG: any = (window as any).CrazyGames?.SDK;
+let cgReady = false, lastAdAt = 0;
+async function cgInit() {
+  try { if (CG) { await CG.init(); cgReady = true; } } catch {}
+}
+cgInit();
+function cgCall(fn: () => void) { try { if (cgReady) fn(); } catch {} }
+function cgLoadingFinished() { cgCall(() => CG.game.loadingFinished()); }
+function cgGameplayStart() { cgCall(() => CG.game.gameplayStart()); }
+function cgGameplayStop() { cgCall(() => CG.game.gameplayStop()); }
+function cgMidgameAd() {
+  // Natural break only (exit to home), throttled, off-platform = no-op.
+  if (!cgReady || Date.now() - lastAdAt < 180000) return;
+  lastAdAt = Date.now();
+  cgCall(() => CG.ad.requestAd('midgame', { adFinished: () => {}, adError: () => {}, adStarted: () => {} }));
+}
+(S as any).cg = { get ready() { return cgReady; } };
+
+(window as any).__lightningHome = { openPairing, launchGame, closeGame, applyState, resetSessionSeq, playInstant };

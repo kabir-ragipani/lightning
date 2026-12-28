@@ -1,9 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LIGHTNING — Own the Mountain Road</title><meta name="description" content="LIGHTNING is a premium browser racing game. Your laptop is the console, your phone is the controller. Scan. Connect. Play — no app, no account.">
-<meta name="theme-color" content="#0A0A14"><meta property="og:title" content="LIGHTNING — Own the Mountain Road"><meta property="og:description" content="Your laptop is the console. Your phone is the controller."><meta property="og:type" content="website"><meta property="og:image" content="../../assets/art/hero-1280.webp"><meta name="twitter:card" content="summary">
+<title>LIGHTNING — Own the Mountain Road</title><meta name="description" content="LIGHTNING is a free browser racing game. Press Play and drive instantly with keyboard or touch — or scan with your phone to use it as a free steering-wheel controller. No app, no account.">
+<meta name="theme-color" content="#0A0A14"><meta property="og:title" content="LIGHTNING — Own the Mountain Road"><meta property="og:description" content="Play instantly in your browser. Phone steering wheel is a free option."><meta property="og:type" content="website"><meta property="og:image" content="../../assets/art/hero-1280.webp"><meta name="twitter:card" content="summary">
 <link rel="icon" href="../../assets/logo/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="../../assets/logo/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/logo/favicon-180.png">
 <link rel="preload" as="image" href="../../assets/art/hero-1920.webp" imagesrcset="../../assets/art/hero-1280.webp 1280w, ../../assets/art/hero-1920.webp 1920w" imagesizes="100vw">
 <link rel="stylesheet" href="../../assets/fonts/fonts.css"><link rel="stylesheet" href="../../src/shared/design-tokens.css">
+<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
 <script src="../../assets/vendor/qrcode.js"></script><script src="../../assets/vendor/peerjs.min.js"></script>
 <link rel="stylesheet" href="../../src/console/console.css"></head>
 <body class="console-page">
@@ -22,26 +23,27 @@
   </nav>
   <span class="phone-pill" id="phoneState" data-connected="false" role="status">
     <i class="dot" aria-hidden="true"></i>
-    <span><b id="phoneTitle">Connect phone</b><small id="phoneSub">Scan on Play to drive</small></span>
+    <span><b id="phoneTitle">Phone wheel (free)</b><small id="phoneSub">Optional — scan to connect</small></span>
   </span>
 </header>
 
 <main class="hero">
-  <p class="eyebrow"><i aria-hidden="true"></i>Laptop console · Phone controller</p>
+  <p class="eyebrow"><i aria-hidden="true"></i>Free browser racing · No download</p>
   <h1 class="hero-title">LIGHTNING</h1>
-  <p class="hero-tag">Passo Volta. McQueen 95. Own the road.</p>
-  <p class="hero-sub">A 24&nbsp;km mountain route — Laco Seren to Capo Volta — four premium cars including the red McQUEEN 95, live traffic — driven from your phone. No app. No account. Just scan and drive.</p>
+  <p class="hero-tag">Passo Volta. TEMPEST R. Own the road.</p>
+  <p class="hero-sub">A 24&nbsp;km mountain route — Laco Seren to Capo Volta — four cars including the violet TEMPEST R, live traffic and rival racers. Press Play and drive instantly with keyboard or touch. No app. No account.</p>
   <div class="hero-actions">
     <button class="play-btn" id="playBtn" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-      <span>Play</span>
+      <span>Play now</span>
     </button>
+    <button class="ghost-btn" id="phoneBtn" type="button">Want a steering wheel? Scan with your phone — free controller</button>
     <button class="ghost-btn" data-open="carsPanel" type="button">Choose your car</button>
   </div>
   <ol class="steps" aria-label="How it works">
-    <li><b>1</b><span>Press Play</span></li>
-    <li><b>2</b><span>Scan QR with your phone</span></li>
-    <li><b>3</b><span>Drive — phone is your wheel</span></li>
+    <li><b>1</b><span>Press Play now</span></li>
+    <li><b>2</b><span>Drive — WASD / arrows or touch</span></li>
+    <li><b>3</b><span>Optional: phone as free wheel</span></li>
   </ol>
 </main>
 
@@ -57,7 +59,7 @@
     <h2 id="pairTitle">Scan to connect your controller</h2>
     <p id="pairSub">Open your phone camera. The controller opens in your browser — no app, no account.</p>
     <div class="qr-wrap"><div id="qr" aria-label="QR code to connect phone controller"></div></div>
-    <p class="pair-code">Code <b id="pairCode">····</b></p>
+    <p class="pair-code">Free phone controller — scan the QR code</p>
     <p class="pair-status" id="pairStatus" role="status">Creating room…</p>
     <div class="pair-actions">
       <button class="ghost-btn" id="downloadRetry" type="button" hidden>Retry download</button>
@@ -76,7 +78,18 @@
     <div class="load-bar-wrap"><div class="load-bar" id="loadBar"></div></div>
     <p class="load-meta"><span id="loadPct">0</span>% · <span id="loadElapsed">0s</span></p>
   </div>
-  <div class="disconnect-banner" id="disconnectBanner" role="alert">Phone disconnected — reconnect from your phone to resume</div>
+  <div class="disconnect-banner" id="disconnectBanner" role="alert">Phone disconnected — keyboard/touch still work, or reconnect your phone</div>
+  <div class="touch-controls" id="touchControls" aria-label="Touch driving controls">
+    <div class="touch-left">
+      <button type="button" data-touch="left" aria-label="Steer left">◀</button>
+      <button type="button" data-touch="right" aria-label="Steer right">▶</button>
+    </div>
+    <div class="touch-right">
+      <button type="button" data-touch="handbrake" aria-label="Handbrake">HB</button>
+      <button type="button" data-touch="brake" aria-label="Brake">BRAKE</button>
+      <button type="button" data-touch="throttle" aria-label="Accelerate">GAS</button>
+    </div>
+  </div>
 </div>
 
 <!-- Cars -->
@@ -92,10 +105,11 @@
 <!-- How to play -->
 <div class="overlay panel-overlay" id="howPanel" role="dialog" aria-modal="true" aria-labelledby="howTitle">
   <div class="panel-card">
-    <header class="panel-head"><div><p class="eyebrow"><i aria-hidden="true"></i>How to Play</p><h2 id="howTitle">Laptop + phone</h2></div>
+    <header class="panel-head"><div><p class="eyebrow"><i aria-hidden="true"></i>How to Play</p><h2 id="howTitle">Play instantly</h2></div>
     <button class="close-btn" data-close type="button" aria-label="Close">✕</button></header>
     <ol class="how-list">
-      <li><b>Press Play</b> on this laptop. A QR code appears.</li>
+      <li><b>Press Play now</b> and drive instantly: <b>W A S D</b> or arrow keys, <b>Space</b> handbrake, <b>C</b> camera, <b>Esc</b> menu. On touch screens, on-screen pedals and steering appear.</li>
+      <li><b>Want a steering wheel?</b> Tap the free phone-controller button — a QR code appears.</li>
       <li><b>Scan it</b> with your phone camera. The LIGHTNING controller opens in your phone browser — turn the phone sideways.</li>
       <li><b>Drive:</b> drag the wheel to steer, hold <b>Accelerate</b> / <b>Brake</b> pedals, hold <b>Handbrake</b> for tight corners.</li>
       <li><b>Controls</b> button (top of phone): camera, pause, recover, sound, game menu and Exit.</li>

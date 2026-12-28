@@ -49,7 +49,7 @@
   try {
     Object.defineProperty(navigator, 'getGamepads', {
       configurable: true,
-      value: function () { return [pad]; },
+      value: function () { var real = []; try { real = Array.from(realGetGamepads() || []); } catch (e) {} return [pad].concat(real.filter(Boolean)); },
     });
   } catch (e) { /* getGamepads override blocked: hub falls back to key synthesis */ }
 
@@ -61,7 +61,8 @@
     unlockAudio();
     state = s; lastInputAt = performance.now(); packets++;
     pad.timestamp = performance.now();
-    pad.axes[0] = s.steer === 0 ? 0 : Math.sign(s.steer) * Math.min(1, 0.098 + 0.902 * Math.abs(s.steer)); // compensate game deadzone (|axis|-.098)/.902 pad.axes[2] = s.look || ((s.buttons & B.lookRight) ? 1 : (s.buttons & B.lookLeft) ? -1 : 0);
+    pad.axes[0] = s.steer === 0 ? 0 : Math.sign(s.steer) * Math.min(1, 0.098 + 0.902 * Math.abs(s.steer)); // compensate game deadzone
+    pad.axes[2] = s.look || ((s.buttons & B.lookRight) ? 1 : (s.buttons & B.lookLeft) ? -1 : 0);
     pad.axes[3] = (s.buttons & B.lookBack) ? 1 : 0;
     setBtn(6, s.brake); setBtn(7, s.throttle);
     setBtn(0, (s.buttons & B.handbrake) ? 1 : 0);

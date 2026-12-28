@@ -11,6 +11,8 @@ import { WHEEL_FULL_LOCK_DEG, steerFromWheelDeg } from '../shared/steering';
 import { Relay, relayTopic } from '../shared/relay';
 const $ = (id: string): any => document.getElementById(id);
 const q = new URLSearchParams(location.search);
+function setCarName(name: any) { const el = document.getElementById('carName'); if (el && name) el.textContent = 'Passo Volta · ' + name; }
+if (q.get('car')) setCarName(q.get('car'));
 const S = (window.__lightningCtrl = {
   connected: false,
   transport: null as string | null,
@@ -79,6 +81,7 @@ async function startRelay() {
   const topic = await relayTopic(relaySecret());
   relay = new Relay(topic, 'phone', (m: any) => {
     if (m.k === 'ack') { if (!S.connected) markConnected('internet-relay'); }
+    else if (m.k === 'car') setCarName(m.name);
     else if (m.k === 'pong') onPong(m.t);
   }, () => {
     (S as any).relayBroker = relay?.broker;
@@ -181,7 +184,7 @@ function connectWS(joinMsg: any) {
     }
     if (m.type === 'join-error') {
       $('joinBox').classList.add('open');
-      $('joinErr').textContent = 'Join failed: ' + m.error;
+      $('joinErr').textContent = 'Join failed — scan the QR code on the laptop again.';
       setStatus('Not connected', 'off');
     }
     if (m.type === 'echo') onPong(m.t);
@@ -239,7 +242,7 @@ function startPeer() {
   const peerId = q.get('peer');
   if (!peerId || typeof Peer === 'undefined') {
     $('joinBox').classList.add('open');
-    setStatus('Enter laptop code', 'off');
+    setStatus('Scan laptop QR', 'off');
     return;
   }
   if (!(S.connected && S.transport === 'internet-relay')) setStatus('Connecting…');
@@ -267,7 +270,7 @@ function startPeer() {
     peerConn = conn;
     try {
       eventPeerConn = peer.connect(peerId, { reliable: true, label: 'lightning-events' });
-      eventPeerConn.on('data', (m: any) => { if (m?.type === 'pong') onPong(m.t); });
+      eventPeerConn.on('data', (m: any) => { if (m?.type === 'pong') onPong(m.t); if (m?.type === 'car') setCarName(m.name); });
       eventPeerConn.on('error', () => {});
     } catch {}
     const connTimer = setTimeout(() => {
@@ -286,6 +289,7 @@ function startPeer() {
     });
     conn.on('data', (m: any) => {
       if (m?.type === 'pong') onPong(m.t);
+      if (m?.type === 'car') setCarName(m.name);
     });
     conn.on('close', () => { clearTimeout(connTimer); if (alive()) { markDisconnected(); schedulePeerRetry(); } });
     conn.on('error', () => { clearTimeout(connTimer); if (alive()) { markDisconnected(); schedulePeerRetry(); } });
@@ -301,15 +305,7 @@ function startPeer() {
 if (q.get('r') && q.get('t')) connectWS({ type: 'join-room', code: q.get('r'), token: q.get('t') });
 else if (q.get('peer')) startPeer();
 else $('joinBox').classList.add('open');
-$('codeJoin').onclick = () => {
-  const code = $('codeInput').value.trim().toUpperCase();
-  if (code.length !== 4) {
-    $('joinErr').textContent = 'Enter the 4-character code from the laptop.';
-    return;
-  }
-  $('joinErr').textContent = '';
-  connectWS({ type: 'join-by-code', code });
-};
+// No typed-code join: static hosting has no signalling server; QR scan only.
 /* ---- visuals ---- */
 const wheelEl = $('wheel'),
   fills = {

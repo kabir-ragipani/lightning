@@ -38,10 +38,16 @@ async function downloadGame() {
     const scope = self.registration.scope;
     const cache = await caches.open(cacheName());
     let done = 0, doneBytes = 0, attempted = 0;
-    const failed = new Set(m.files.map((f) => f.url));
+    // Initial download = essential files only (<50 MB target): music and
+    // loading-plate photos stream in the background after essential
+    // completes; the fetch handler also lazy-caches anything on demand.
+    const essential = m.files.filter((f) =>
+      !f.url.includes('/sound/') &&
+      !(f.url.includes('/plates/') && !f.url.endsWith('/2.webp')));
+    const failed = new Set(essential.map((f) => f.url));
     for (let round = 0; round < 3 && failed.size; round++) {
       if (round) await new Promise((r) => setTimeout(r, round * 1500));
-      const queue = m.files.filter((f) => failed.has(f.url));
+      const queue = essential.filter((f) => failed.has(f.url));
       async function worker() {
         while (queue.length) {
           const f = queue.shift();
@@ -61,18 +67,32 @@ async function downloadGame() {
           } catch (e) { /* stays in failed: not complete */ }
           attempted++;
           if (done % 2 === 0 || !failed.size)
-            broadcast({ type: 'download-progress', done, total: m.files.length, doneBytes, totalBytes: m.totalBytes, failed: failed.size, attempted, complete: !failed.size, version: m.version });
+            broadcast({ type: 'download-progress', done, total: essential.length, doneBytes, totalBytes: essential.reduce((a, f) => a + (f.bytes || 0), 0), failed: failed.size, attempted, complete: !failed.size, version: m.version });
         }
       }
       await Promise.all([worker(), worker(), worker(), worker()]);
     }
     const complete = !failed.size;
-    broadcast({ type: 'download-progress', done, total: m.files.length, doneBytes, totalBytes: m.totalBytes, failed: failed.size, attempted, complete, version: m.version });
+    broadcast({ type: 'download-progress', done, total: essential.length, doneBytes, totalBytes: essential.reduce((a, f) => a + (f.bytes || 0), 0), failed: failed.size, attempted, complete, version: m.version });
     if (complete) {
       for (const k of await caches.keys())
         if (k.startsWith('lightning-game-') && k !== cacheName()) await caches.delete(k);
     }
     downloading = null;
+    if (complete) { // background: music + plates, never blocks play
+      (async () => {
+        for (const f of m.files) {
+          if (essential.includes(f)) continue;
+          try {
+            const url = scope + f.url;
+            if (!(await cache.match(url))) {
+              const res = await fetchOnce(url);
+              if (res.ok) await cache.put(url, res);
+            }
+          } catch (e) {}
+        }
+      })();
+    }
     return complete;
   })();
   return downloading;
@@ -117,10 +137,6 @@ self.addEventListener('fetch', (e) => {
     await loadManifest().catch(() => {});
     const cache = await caches.open(cacheName());
     let hit = await cache.match(e.request, { ignoreSearch: true });
-    if (!hit) {
-        hit = legacy && await legacy.match(e.request, { ignoreSearch: true });
-      if (hit) cache.put(e.request, hit.clone());
-    }
     if (hit) return hit;
     const res = await fetchOnce(e.request.url);
     if (res.ok) cache.put(e.request, res.clone());
