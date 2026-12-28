@@ -55,3 +55,37 @@ settings before the bundle loads (Low 0.55×, Medium 1×, High 1.7× cars).
 - The player car's rear badge ("VERONA / FALCO R") and number plate are
   baked into the 3D model texture — not text, cannot be renamed without
   re-texturing the model. Visible only in close chase view.
+
+## 2026-12-28.2 — Indian route + McQueen racers + McQUEEN 95 car
+
+Route: Passo Fulmine → **Lonavala Pass**. Sectors (all drawable in the
+road-sign glyph set A B C D E I L N O P Q R S T U V + space, verified):
+Lago Serena → **Udaipur**, Bosco Alto → **Coonoor**, Santa Luce →
+**Varanasi**, Val Serena → **Satara**, Passo Alto → **Nandi Pass**,
+Costa Serena → **Puri Coast**, Punta Luce (finish) → **Calicut**,
+Rocca Serena → **Vellore**. (Coorg/Kanyakumari/Rohtang contain letters
+outside the sign glyph set, so glyph-safe Indian names were used.)
+Shop signs repainted in `villages.webp` (Sharma Bakery, Kulfi House,
+Udupi Hotel, Hotel Udaipur, Phool Wala, Punjabi Dhaba, Sharma Garage,
+Coorg View, Chai Wala, Pune Lodge, Gupta Kirana, Hotel Sitara, Kirana
+Store, Hotel Vellore, Vidya Store, Cycle Wala, aaj-ka-khana menu, CHAI/
+DHABA roundels); tunnel signs in `tunnels.webp` (Lonavala, Khandala,
+Coonoor, Varanasi, Satara, Nandi Pass, Puri Coast, Calicut, Udaipur,
+Vellore, EXIT); bridge signs in `bridges.webp`; finish signs in
+`stella.webp` (Calicut / Lighthouse). Building-model ids in
+`villages.bin` keep internal keys (invisible); visible sign art is Indian.
+
+Rival racers: G. Serra → **Lightning McQueen**, L. Riva → **Jackson
+Storm**, N. Bellini → **Cruz Ramirez**, M. Gallo → **Chick Hicks**,
+A. Costa → **Doc Hudson**; when the player drives McQUEEN 95 the
+McQueen bot becomes **Mater** (no duplicate). Time-trial pace rival:
+Jackson Storm. Events: Road race → **Lonavala Grand Prix**, Time trial
+→ **Coorg Hill Climb** (pause-menu item text kept exact per .1 rule).
+
+New 4th car **McQUEEN 95** (carId 3, existing 3 untouched): VOLT coupe
+body cloned to `models/3.car`, shader livery (gloss red, yellow-orange
+bolt, 95 door roundels + roof 95, windshield eyes, McQUEEN rear badge,
+LIGHTNING plate kept, red rims), 790 hp, top speed 362 km/h, own
+physics (corner 13.4, grip 1.26, brakes .74, lock .462, delivery .055,
+gears to 368). Character names/livery are Disney/Pixar IP — text names
+and original livery only, no Disney/Rust-eze logos or movie art.

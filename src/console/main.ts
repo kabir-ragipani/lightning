@@ -9,12 +9,13 @@ import { decodeState } from '../shared/protocol';
 import { ICE_CONFIG } from '../shared/ice';
 import { Relay, relayTopic } from '../shared/relay';
 const $ = (id: string): any => document.getElementById(id);
-const VERSION = '2026-12-28.1';
-// The game has 3 selectable cars (models 0-2); models 3-5 are NPC traffic.
+const VERSION = '2026-12-28.2';
+// 4 selectable cars (0-2 originals + 3 McQUEEN 95); models 3-5 lite are NPC traffic.
 const CARS = [
   { id: 0, name: 'VOLT GT', cls: 'Twin-turbo flat six · 518 hp', desc: 'Balanced and confident — the perfect first drive up the mountain. Top speed 305 km/h.' },
-  { id: 1, name: 'APEX R', cls: 'Naturally aspirated V10 · 702 hp', desc: 'The fastest car here. Sharp steering, huge grip, respect required. Top speed 335 km/h.' },
+  { id: 1, name: 'APEX R', cls: 'Naturally aspirated V10 · 702 hp', desc: 'Sharp steering, huge grip, respect required. Top speed 335 km/h.' },
   { id: 2, name: 'BLAZE RS', cls: 'Turbocharged V6 · 362 hp', desc: 'Lightweight 1982 classic — lively rear end, made for handbrake turns. Top speed 278 km/h.' },
+  { id: 3, name: 'McQUEEN 95', cls: 'Lightning stock car V8 · 790 hp · Fastest', desc: 'The red 95. Fastest car in LIGHTNING, with extra-smooth controlling. Top speed 362 km/h.', hero: true },
 ];
 interface Settings { quality: string; traffic: string; sound: string; steer: number; car: number }
 function loadSettings(): Settings {
@@ -83,7 +84,7 @@ addEventListener('keydown', (e: any) => {
 /* ---- cars ---- */
 function renderCars() {
   $('carGrid').innerHTML = CARS.map(
-    (c) => `<button class="car-card${settings.car === c.id ? ' selected' : ''}" data-car="${c.id}" type="button">
+    (c) => `<button class="car-card${(c as any).hero ? ' hero-car' : ''}${settings.car === c.id ? ' selected' : ''}" data-car="${c.id}" type="button">
       <span class="car-class">${c.cls}</span><h3>${c.name}</h3><p>${c.desc}</p>
       <span class="car-check">✓ Selected — ready on the start line</span></button>`,
   ).join('');

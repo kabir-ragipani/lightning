@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/logo/lightning-logo.webp" width="120" alt="LIGHTNING emblem"></p>
 
 <h1 align="center">LIGHTNING</h1>
-<p align="center"><b>Own the Mountain Road.</b><br>
+<p align="center"><b>Lonavala Pass. McQueen 95. Own the road.</b><br>
 Your laptop is the console. Your phone is the controller.</p>
 
 <p align="center">
@@ -11,9 +11,12 @@ Your laptop is the console. Your phone is the controller.</p>
 ![LIGHTNING homepage](docs/homepage.jpg)
 
 LIGHTNING is a premium browser racing game presented for the GPT 6.3 Astra
-Arcade Challenge. A 24 km alpine route, three premium cars, live NPC
-traffic — driven from your phone like a real steering wheel. No app, no
-account, no install.
+Arcade Challenge. A 24 km Indian route — Udaipur, Coonoor, Varanasi,
+Satara, Nandi Pass and Puri Coast to Calicut — four premium cars
+(including the red **McQUEEN 95**, fastest in the game), live NPC
+traffic, and rival racers Lightning McQueen, Jackson Storm, Cruz
+Ramirez, Chick Hicks and Doc Hudson — driven from your phone like a
+real steering wheel. No app, no account, no install.
 
 ## 30-second demo
 
@@ -33,9 +36,15 @@ account, no install.
 - **Low-latency input** — WebRTC DataChannel analog steering/pedals
   (62° full lock, exact-zero untouched steering, multi-touch), with
   automatic internet-relay fallback for hotspot / isolated networks.
-- **Three renamed cars** — VOLT GT (518 hp twin-turbo flat six),
-  APEX R (702 hp V10), BLAZE RS (362 hp turbo V6 classic), selectable in
-  the garage before you drive.
+- **Four cars** — VOLT GT (518 hp twin-turbo flat six), APEX R
+  (702 hp V10), BLAZE RS (362 hp turbo V6 classic), and the new
+  **McQUEEN 95** (790 hp red stock car, lightning-bolt livery, 95
+  roundels, red rims, fastest at 362 km/h with extra-smooth handling),
+  selectable in the garage before you drive.
+- **Indian route & racers** — Lonavala Pass through Udaipur, Coonoor,
+  Varanasi, Satara, Nandi Pass and Puri Coast to Calicut; Indian shop,
+  tunnel and bridge signs; Lonavala Grand Prix + Coorg Hill Climb
+  against Cars-character rivals (Mater steps in when you drive McQueen).
 - **NPC traffic** — realistic traffic vehicles on the route, with
   Off / Low / Medium / High density in Settings.
 - **Premium homepage** — hero, garage, How to Play, Settings

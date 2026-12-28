@@ -16,7 +16,7 @@ const lapCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }
 const phCtx = await browser.newContext({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
 await lapCtx.addInitScript(() => {
   try {
-    localStorage.setItem('lightning:settings', JSON.stringify({ quality: 'low', traffic: 'high', sound: 'off', steer: 1, car: 1 }));
+    localStorage.setItem('lightning:settings', JSON.stringify({ quality: 'low', traffic: 'high', sound: 'off', steer: 1, car: 3 }));
   } catch {}
 });
 const lap = await lapCtx.newPage(), ph = await phCtx.newPage();
@@ -41,13 +41,13 @@ await lap.waitForTimeout(1500);
 await lap.screenshot({ path: out + '/laptop-homepage.png' });
 check('homepage-no-game-download', gameReqs.length === 0, `gameReqs=${gameReqs.length}`);
 check('homepage-branding', (await lap.evaluate(() => document.body.innerText)).includes('LIGHTNING'));
-check('version-stamp', (await lap.evaluate(() => document.getElementById('versionStamp').textContent)).includes('2026-12-28.1'));
+check('version-stamp', (await lap.evaluate(() => document.getElementById('versionStamp').textContent)).includes('2026-12-28.2'));
 // cars panel
 await lap.click('[data-open="carsPanel"]');
 await lap.waitForTimeout(500);
 await lap.screenshot({ path: out + '/laptop-cars.png' });
 const carsText = await lap.evaluate(() => document.getElementById('carGrid').innerText);
-check('cars-renamed', ['VOLT GT', 'APEX R', 'BLAZE RS'].every((n) => carsText.includes(n)), carsText.replace(/\n/g, ' | ').slice(0, 160));
+check('cars-renamed', ['VOLT GT', 'APEX R', 'BLAZE RS', 'McQUEEN 95'].every((n) => carsText.includes(n)), carsText.replace(/\n/g, ' | ').slice(0, 160));
 await lap.click('#carsPanel [data-close]');
 // Play -> QR
 const pairStart = Date.now();

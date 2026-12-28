@@ -1,12 +1,12 @@
 {
  "game": "lightning",
- "version": "d15e91eb3ef7",
- "totalBytes": 95220162,
+ "version": "0ae98e462775",
+ "totalBytes": 96975887,
  "files": [
   {
    "url": "games/lightning/assets/index-CobbB2bV.js",
-   "bytes": 1870166,
-   "sha256": "8fa3885f3119d15c467ad18242c57ed102162b1df296a5226b6bdcb40d30f93a"
+   "bytes": 1874984,
+   "sha256": "1b2551bac7d62f3de6c121641d28c78b050c39494e21396ea620d04a950941ac"
   },
   {
    "url": "games/lightning/assets/index-K8qx86WQ.css",
@@ -15,8 +15,8 @@
   },
   {
    "url": "games/lightning/index.html",
-   "bytes": 1913,
-   "sha256": "61ccdeeb6802842b0bc2b4e489d647a99ae7e9d8ecd471e3f2ec2b2dc709a334"
+   "bytes": 1906,
+   "sha256": "3e1484eb42c71a3df1077d4b162f605be9e22c2ed5f7c4c3ff8dc380df95980d"
   },
   {
    "url": "games/lightning/LICENSE",
@@ -57,6 +57,11 @@
    "url": "games/lightning/models/3-lite.car",
    "bytes": 362276,
    "sha256": "823774bd97678da19ff549d71154b9bd1c88d6ed7703d6211111c098e83d6c6a"
+  },
+  {
+   "url": "games/lightning/models/3.car",
+   "bytes": 3003696,
+   "sha256": "f0d60eac995719bc28584aff54984429df3288c0ab5f023fd3f633cbf4f0c60c"
   },
   {
    "url": "games/lightning/models/4-lite.car",
@@ -290,8 +295,8 @@
   },
   {
    "url": "games/lightning/surface/bridges.webp",
-   "bytes": 816008,
-   "sha256": "375bd27de299828d4af9a46b0d8661258ff567472d3faf82e78de166608836df"
+   "bytes": 752974,
+   "sha256": "ab10533fd51a3a931c8ec49e4da9f5d83e133a42a588c89b60868b8b053de8db"
   },
   {
    "url": "games/lightning/surface/chip.png",
@@ -340,8 +345,8 @@
   },
   {
    "url": "games/lightning/surface/stella.webp",
-   "bytes": 1502706,
-   "sha256": "b92e1b2d5d8b2954658894f5391462b86c115ee4a29c792aadbbefde5727e846"
+   "bytes": 1314136,
+   "sha256": "dd5def703bd4a2cef5f8f9533cf2ada6f06f76087caf2f6688f4e8b2df2c1e19"
   },
   {
    "url": "games/lightning/surface/tramonto.webp",
@@ -355,13 +360,13 @@
   },
   {
    "url": "games/lightning/surface/tunnels.webp",
-   "bytes": 1081164,
-   "sha256": "26192ca4d5bbb9a6a2d4ce7cc06df7b6532b9f9f3981dd5d3893c1e45e66e64f"
+   "bytes": 1097484,
+   "sha256": "efb98a0f5a016f3fdec080a748abd806d71ddde743331692e41a10c77b9b171d"
   },
   {
    "url": "games/lightning/surface/villages.webp",
-   "bytes": 3985252,
-   "sha256": "e3f1cf8948f5d4700aa2ecf4d8207fd64d76716172f99842e0ebad53d4cf240c"
+   "bytes": 2967754,
+   "sha256": "f0d6d9400214f244a9f41ed6a8913b46e5c4ced4016ea030e4708c89467d00d0"
   },
   {
    "url": "games/lightning/surface/weather.png",

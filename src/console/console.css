@@ -145,6 +145,10 @@ body.console-page {
 .car-card p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.45; font-weight: 500; }
 .car-card .car-check { display: none; margin-top: 12px; font-weight: 900; font-size: 13px; color: var(--signal-green); }
 .car-card.selected .car-check { display: block; }
+.car-card.hero-car { background: linear-gradient(150deg, rgba(217,4,22,.34), rgba(255,122,0,.14) 55%, rgba(255,255,255,.045)); border-color: rgba(255,90,40,.55); }
+.car-card.hero-car .car-class { color: #ffb03a; }
+.car-card.hero-car h3 { color: #fff; text-shadow: 0 2px 18px rgba(217,4,22,.65); }
+.car-card.hero-car.selected { border-color: #ff5a28; box-shadow: 0 12px 38px rgba(217,4,22,.45); }
 .how-list { margin: 16px 0 4px; padding-left: 22px; line-height: 1.65; color: var(--porcelain-dim); font-weight: 500; }
 .how-list li { margin-bottom: 10px; }
 .setting-row {
