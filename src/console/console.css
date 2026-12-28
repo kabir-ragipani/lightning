@@ -764,6 +764,27 @@ kbd {
 }
 #qr svg { display: block; width: clamp(168px, 24vh, 236px); height: auto; }
 .pair-note { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--faint); text-align: center; max-width: 26ch; }
+.pair-keyboard {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(100%, 264px);
+  min-height: 52px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  color: var(--white);
+  font: 800 14.5px/1.2 var(--font-ui);
+  letter-spacing: 0.01em;
+  background: linear-gradient(180deg, var(--red-hover) 0%, var(--red) 46%, #b30500 100%);
+  border: 1px solid var(--red-line);
+  box-shadow: 0 14px 28px -12px rgba(225, 6, 0, 0.65);
+  transition: transform var(--dur-fast) var(--ease-out), filter var(--dur-fast) ease;
+}
+.pair-keyboard svg { width: 22px; height: 22px; fill: none; stroke: var(--white); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.pair-keyboard:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.pair-keyboard:active { transform: translateY(1px) scale(0.99); }
+.pair-keyboard:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--white), 0 0 0 7px var(--red); }
 .pair-close { position: absolute; top: 14px; right: 14px; }
 
 /* ---------- Game overlay ---------- */

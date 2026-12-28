@@ -41,7 +41,7 @@ await lap.waitForTimeout(1500);
 await lap.screenshot({ path: out + '/laptop-homepage.png' });
 check('homepage-no-game-download', gameReqs.length === 0, `gameReqs=${gameReqs.length}`);
 check('homepage-branding', (await lap.evaluate(() => document.body.innerText)).includes('LIGHTNING'));
-check('version-stamp', (await lap.evaluate(() => document.getElementById('versionStamp').textContent)).includes('2026-12-28.6'));
+check('version-stamp', (await lap.evaluate(() => document.getElementById('versionStamp').textContent)).includes('2026-12-28.7'));
 // cars panel
 await lap.click('[data-open="carsPanel"]');
 await lap.waitForTimeout(500);
@@ -50,7 +50,39 @@ const carsText = await lap.evaluate(() => document.getElementById('carGrid').inn
 check('cars-renamed', ['VOLT GT', 'APEX R', 'BLAZE RS', 'TEMPEST R'].every((n) => carsText.includes(n)), carsText.replace(/\n/g, ' | ').slice(0, 160));
 check('apex-first-default', carsText.trimStart().startsWith('01') && carsText.indexOf('APEX R') < carsText.indexOf('VOLT GT') && await lap.evaluate(() => document.querySelector('#carGrid .car-card')?.classList.contains('is-on') && document.querySelector('#carGrid .car-card')?.dataset.car === '1'));
 await lap.click('#carsPanel [data-close]');
-// Play -> QR
+// Play now -> QR scanner page (not direct game), Play with keyboard below QR
+await lap.click('#playBtn');
+await lap.waitForFunction(() => window.__lightning?.url, null, { timeout: 15000 });
+await lap.waitForTimeout(500);
+const scanState = await lap.evaluate(() => {
+  const o = document.getElementById('pairOverlay');
+  const kb = document.getElementById('keyboardBtn');
+  const qr = document.querySelector('.qr-wrap');
+  const kr = kb.getBoundingClientRect(), qrR = qr.getBoundingClientRect();
+  return { open: o.classList.contains('open'), gameOpen: window.__lightning.gameOpen,
+    kbText: kb.innerText.trim(), kbBelowQr: kr.top >= qrR.bottom - 2, kbH: Math.round(kr.height) };
+});
+log('play-now scanner', JSON.stringify(scanState));
+check('play-now-opens-scanner', scanState.open && !scanState.gameOpen);
+check('play-with-keyboard-below-qr', scanState.kbText.includes('Play with keyboard') && scanState.kbBelowQr && scanState.kbH >= 44);
+await lap.screenshot({ path: out + '/laptop-scanner-keyboard.png' });
+// Back/Cancel from scanner returns home
+await lap.click('#pairCancel');
+await lap.waitForTimeout(400);
+check('scanner-back-home', await lap.evaluate(() => !document.getElementById('pairOverlay').classList.contains('open') && !window.__lightning.gameOpen));
+// Play now again -> Play with keyboard starts game (APEX R default)
+await lap.click('#playBtn');
+await lap.waitForTimeout(600);
+await lap.click('#keyboardBtn');
+await lap.waitForFunction(() => window.__lightning.gameOpen, null, { timeout: 20000 });
+await lap.waitForTimeout(800);
+check('keyboard-path-starts-apex', await lap.evaluate(() => window.__lightning.gameOpen && window.__lightning.seededPrefs?.car === 1),
+  JSON.stringify(await lap.evaluate(() => window.__lightning.seededPrefs)));
+await lap.evaluate(() => window.__lightningHome.closeGame());
+await lap.keyboard.press('Escape').catch(() => {}); // leave fullscreen if entered
+await lap.waitForFunction(() => !window.__lightning.gameOpen && document.getElementById('phoneBtn')?.offsetParent !== null, null, { timeout: 20000 });
+await lap.waitForTimeout(800);
+// Free phone wheel -> QR (unchanged)
 const pairStart = Date.now();
 await lap.click('#phoneBtn');
 await lap.waitForFunction(() => window.__lightning?.url, null, { timeout: 15000 });

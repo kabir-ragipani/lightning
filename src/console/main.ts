@@ -9,7 +9,7 @@ import { decodeState } from '../shared/protocol';
 import { ICE_CONFIG } from '../shared/ice';
 import { Relay, relayTopic } from '../shared/relay';
 const $ = (id: string): any => document.getElementById(id);
-const VERSION = '2026-12-28.6';
+const VERSION = '2026-12-28.7';
 // 4 selectable cars (0-2 originals + 3 TEMPEST R); models 3-5 lite are NPC traffic.
 // Thumbnails are real in-game garage captures (docs/screenshots/CAPTURE.md).
 const CARS = [
@@ -85,6 +85,7 @@ document.querySelectorAll('.panel-overlay').forEach((o: any) =>
 addEventListener('keydown', (e: any) => {
   if (e.key === 'Escape') {
     closePanels();
+    if (!S.gameOpen) $('pairOverlay')?.classList.remove('open');
     if (S.gameOpen && document.activeElement !== $('gameFrame')) closeGame();
   }
 });
@@ -642,7 +643,10 @@ navigator.serviceWorker?.addEventListener?.('message', (e: any) => {
     }
   }
 });
-$('playBtn').addEventListener('click', playInstant);
+// Play now opens the QR scanner first: scan to play with the phone wheel,
+// or tap "Play with keyboard" below the QR to drive with keyboard/touch.
+$('playBtn').addEventListener('click', openPairing);
+$('keyboardBtn')?.addEventListener('click', playInstant);
 $('phoneBtn')?.addEventListener('click', openPairing);
 $('phoneState')?.addEventListener('click', openPairing);
 $('pairCancel').addEventListener('click', () => $('pairOverlay').classList.remove('open'));
