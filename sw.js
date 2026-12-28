@@ -6,7 +6,7 @@
 //   the new version is COMPLETE.
 // - Failed files are NOT counted complete: retried, reported, retry UI.
 // - In-flight dedupe: same URL fetched once even if game + downloader race.
-const SHELL = 'lightning-shell-v1';
+const SHELL = 'lightning-shell-v2';
 let manifest = null, downloading = null;
 const inflight = new Map();
 async function loadManifest() {
@@ -114,22 +114,31 @@ self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   if (!u.pathname.includes('/games/lightning/')) {
-    // App shell: network-first (fresh online), cache fallback (airplane).
+    // App shell: HTML is network-first (fresh menu + latest asset hashes, cache
+    // fallback offline). CSS/JS/fonts/images are stale-while-revalidate so a
+    // second visit paints instantly while the update lands in the background.
     e.respondWith((async () => {
       const cache = await caches.open(SHELL);
-      try {
-        const res = await fetch(e.request);
-        if (res.ok) cache.put(e.request, res.clone());
-        return res;
-      } catch (err) {
-        const hit = await cache.match(e.request, { ignoreSearch: true });
-        if (hit) return hit;
-        if (e.request.mode === 'navigate') {
-          const home = await cache.match(new URL('apps/console/', self.registration.scope).href, { ignoreSearch: true });
-          if (home) return home;
-        }
-        throw err;
+      const nav = e.request.mode === 'navigate';
+      const hit = await cache.match(e.request, { ignoreSearch: nav });
+      const net = fetch(e.request)
+        .then((res) => {
+          if (res.ok) cache.put(e.request, res.clone());
+          return res;
+        })
+        .catch(() => null);
+      if (hit && !nav) {
+        e.waitUntil(net);
+        return hit;
       }
+      const res = await net;
+      if (res) return res;
+      if (hit) return hit;
+      if (nav) {
+        const home = await cache.match(new URL('apps/console/', self.registration.scope).href, { ignoreSearch: true });
+        if (home) return home;
+      }
+      return new Response('Offline', { status: 503, statusText: 'Offline', headers: { 'Content-Type': 'text/plain' } });
     })());
     return;
   }

@@ -11,8 +11,7 @@
     <p>LIGHTNING is driven in landscape.</p>
   </div>
 
-  <div class="ctrl" id="ctrl" data-tilt="off" data-mode="tv">
-    <img class="bg" src="../../assets/art/controller-bg.webp" width="960" height="540" alt="" aria-hidden="true">
+  <div class="ctrl" id="ctrl" data-tilt="off" data-mode="tv" data-hand="right" data-pedal-size="m">
     <span class="bg-tint" aria-hidden="true"></span>
 
     <!-- ============================== TOP BAR ============================== -->
@@ -29,6 +28,9 @@
       </button>
 
       <div class="c-right">
+        <button class="c-icon" id="tuneBtn" type="button" aria-label="Controller setup" aria-haspopup="dialog" aria-expanded="false" aria-controls="tuneSheet">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M4 12h16"/><circle cx="15.5" cy="7" r="2.2"/><circle cx="9.5" cy="17" r="2.2"/></svg>
+        </button>
         <button class="c-icon" id="fsBtn" type="button" aria-label="Enter fullscreen" aria-pressed="false">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5v-5h5M19.5 9.5v-5h-5M4.5 14.5v5h5M19.5 14.5v5h-5"/></svg>
         </button>
@@ -180,6 +182,58 @@
 
         <footer class="sheet-foot">
           <button class="close-btn" id="panelClose" type="button">Back to driving</button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- ============================== CONTROLLER SETUP ============================== -->
+    <div class="sheet" id="tuneSheet" aria-hidden="true">
+      <button class="sheet-scrim" id="tuneBackdrop" type="button" tabindex="-1" aria-label="Close controller setup"></button>
+      <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="tuneTitle">
+        <header class="sheet-head">
+          <div class="sheet-title">
+            <p class="eyebrow"><i aria-hidden="true"></i>Your phone</p>
+            <h2 id="tuneTitle">Controller setup</h2>
+          </div>
+          <button class="exit-btn" id="tuneReset" type="button">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.2 4.6v4.2h4.2"/></svg>
+            <span>Reset</span>
+          </button>
+        </header>
+        <div class="sheet-body tune-body" id="tuneScroll">
+          <section class="tune-row">
+            <div class="tune-label"><span>Steering sensitivity</span><b id="steerVal">1.00×</b></div>
+            <input class="tune-range" id="tuneSteer" type="range" min="50" max="150" step="5" value="100" aria-label="Steering sensitivity">
+          </section>
+          <section class="tune-row">
+            <div class="tune-label"><span>Pedal sensitivity</span><b id="pedalVal">1.00×</b></div>
+            <input class="tune-range" id="tunePedal" type="range" min="50" max="150" step="5" value="100" aria-label="Pedal sensitivity">
+          </section>
+          <section class="tune-row">
+            <div class="tune-label"><span>Steering wheel</span><b id="steerModeVal">Drag wheel</b></div>
+            <div class="tune-opts" role="group" aria-label="Steering input">
+              <button class="tune-opt" type="button" id="tuneDrag" aria-pressed="true">Drag wheel</button>
+              <button class="tune-opt" type="button" id="tuneTilt" aria-pressed="false">Tilt phone</button>
+            </div>
+          </section>
+          <section class="tune-row">
+            <div class="tune-label"><span>Layout</span><b id="handVal">Wheel left</b></div>
+            <div class="tune-opts" role="group" aria-label="Controller layout">
+              <button class="tune-opt" type="button" data-hand="right" aria-pressed="true">Wheel left</button>
+              <button class="tune-opt" type="button" data-hand="left" aria-pressed="false">Wheel right</button>
+            </div>
+          </section>
+          <section class="tune-row">
+            <div class="tune-label"><span>Pedal size</span><b id="sizeVal">Medium</b></div>
+            <div class="tune-opts" role="group" aria-label="Pedal size">
+              <button class="tune-opt" type="button" data-size="s" aria-pressed="false">Small</button>
+              <button class="tune-opt" type="button" data-size="m" aria-pressed="true">Medium</button>
+              <button class="tune-opt" type="button" data-size="l" aria-pressed="false">Large</button>
+            </div>
+          </section>
+        </div>
+        <footer class="sheet-foot">
+          <button class="close-btn" id="tuneClose" type="button">Done — saved automatically</button>
         </footer>
       </div>
     </div>

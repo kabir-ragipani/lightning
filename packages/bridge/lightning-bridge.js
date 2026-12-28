@@ -102,10 +102,36 @@
         (state.steer || state.throttle || state.brake || state.buttons)) zero();
   }, 100);
 
+  // Homepage mode picker: open the game's own pause menu and choose "Road race"
+  // or "Time trial" exactly like a player would (same click handlers).
+  function startMode(mode) {
+    if (mode !== 'race' && mode !== 'trial') return;
+    var first = mode === 'race' ? 'race' : 'trial';
+    var second = mode === 'race' ? 'raceNow' : 'trialNow';
+    var clickAction = function (action) {
+      var b = document.querySelector('#overlay [data-action="' + action + '"]');
+      if (b && !b.disabled && b.getAttribute('aria-disabled') !== 'true') { b.click(); return true; }
+      return false;
+    };
+    var attempt = function (n) {
+      if (n > 8) return;
+      if (!menuOpen()) { pulse(9); return setTimeout(function () { attempt(n + 1); }, 380); }
+      if (clickAction(first)) {
+        setTimeout(function () {
+          if (!clickAction(second)) setTimeout(function () { clickAction(second); }, 280);
+        }, 420);
+        return;
+      }
+      setTimeout(function () { attempt(n + 1); }, 320);
+    };
+    attempt(0);
+  }
+
   window.addEventListener('message', function (ev) {
     var m = ev.data; if (!m || m.lightning !== 1) return;
     if (m.type === 'input-state') applyState(m.state);
     else if (m.type === 'input-event') applyEvent(m.event);
+    else if (m.type === 'start-mode') startMode(m.mode);
     else if (m.type === 'zero-input') zero();
     else if (m.type === 'auto-pause') { zero(); if (!menuOpen()) { pulse(9); setTimeout(function(){ if(!menuOpen()) pulse(9); }, 600); } }
     else if (m.type === 'resume') { if (menuOpen()) pulse(1); }

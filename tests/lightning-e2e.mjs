@@ -41,7 +41,7 @@ await lap.waitForTimeout(1500);
 await lap.screenshot({ path: out + '/laptop-homepage.png' });
 check('homepage-no-game-download', gameReqs.length === 0, `gameReqs=${gameReqs.length}`);
 check('homepage-branding', (await lap.evaluate(() => document.body.innerText)).includes('LIGHTNING'));
-check('version-stamp', (await lap.evaluate(() => document.getElementById('versionStamp').textContent)).includes('2026-12-28.4'));
+check('version-stamp', (await lap.evaluate(() => document.getElementById('versionStamp').textContent)).includes('2026-12-28.5'));
 // cars panel
 await lap.click('[data-open="carsPanel"]');
 await lap.waitForTimeout(500);

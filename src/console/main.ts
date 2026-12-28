@@ -9,20 +9,27 @@ import { decodeState } from '../shared/protocol';
 import { ICE_CONFIG } from '../shared/ice';
 import { Relay, relayTopic } from '../shared/relay';
 const $ = (id: string): any => document.getElementById(id);
-const VERSION = '2026-12-28.4';
+const VERSION = '2026-12-28.5';
 // 4 selectable cars (0-2 originals + 3 TEMPEST R); models 3-5 lite are NPC traffic.
+// Thumbnails are real in-game garage captures (docs/screenshots/CAPTURE.md).
 const CARS = [
-  { id: 0, name: 'VOLT GT', cls: 'Twin-turbo flat six · 518 hp', desc: 'Balanced and confident — the perfect first drive up the mountain. Top speed 305 km/h.' },
-  { id: 1, name: 'APEX R', cls: 'Naturally aspirated V10 · 702 hp', desc: 'Sharp steering, huge grip, respect required. Top speed 335 km/h.' },
-  { id: 2, name: 'BLAZE RS', cls: 'Turbocharged V6 · 362 hp', desc: 'Lightweight 1982 classic — lively rear end, made for handbrake turns. Top speed 278 km/h.' },
-  { id: 3, name: 'TEMPEST R', cls: 'Tempest V8 coupe · 790 hp · Fastest', desc: 'Violet 07. Fastest car in LIGHTNING, with extra-smooth controlling. Top speed 362 km/h.', hero: true },
+  { id: 0, index: '01', name: 'VOLT GT', art: 'volt', cls: 'Twin-turbo flat six', hp: 518, top: 305, desc: 'Balanced and confident — the perfect first drive.' },
+  { id: 1, index: '02', name: 'APEX R', art: 'apex', cls: 'Naturally aspirated V10', hp: 702, top: 335, desc: 'Sharp steering, huge grip, respect required.' },
+  { id: 2, index: '03', name: 'BLAZE RS', art: 'blaze', cls: 'Turbocharged V6', hp: 362, top: 278, desc: 'Lightweight 1982 classic — made for handbrake turns.' },
+  { id: 3, index: '04', name: 'TEMPEST R', art: 'tempest', cls: 'Tempest V8 coupe', hp: 790, top: 362, desc: 'Fastest car in LIGHTNING, with extra-smooth control.', tag: 'Fastest' },
 ];
-interface Settings { quality: string; traffic: string; sound: string; steer: number; car: number }
+const MODES: Record<string, string> = { drive: 'Free drive', race: 'Grand Prix', trial: 'Time trial' };
+type GameMode = 'drive' | 'race' | 'trial';
+interface Settings { quality: string; traffic: string; sound: string; steer: number; car: number; mode: GameMode }
 function loadSettings(): Settings {
+  const base: Settings = { quality: 'auto', traffic: 'medium', sound: 'on', steer: 1, car: 0, mode: 'drive' };
   try {
-    return { quality: 'auto', traffic: 'medium', sound: 'on', steer: 1, car: 0, ...JSON.parse(localStorage.getItem('lightning:settings') || '{}') };
+    const saved = { ...base, ...JSON.parse(localStorage.getItem('lightning:settings') || '{}') };
+    if (!(saved.mode in MODES)) saved.mode = 'drive';
+    if (!CARS.some((c) => c.id === Number(saved.car))) saved.car = 0;
+    return saved;
   } catch {
-    return { quality: 'auto', traffic: 'medium', sound: 'on', steer: 1, car: 0 };
+    return base;
   }
 }
 let settings = loadSettings();
@@ -81,24 +88,76 @@ addEventListener('keydown', (e: any) => {
     if (S.gameOpen && document.activeElement !== $('gameFrame')) closeGame();
   }
 });
-/* ---- cars ---- */
-function renderCars() {
-  $('carGrid').innerHTML = CARS.map(
-    (c) => `<button class="car-card${(c as any).hero ? ' hero-car' : ''}${settings.car === c.id ? ' selected' : ''}" data-car="${c.id}" type="button">
-      <span class="car-class">${c.cls}</span><h3>${c.name}</h3><p>${c.desc}</p>
-      <span class="car-check">✓ Selected — ready on the start line</span></button>`,
-  ).join('');
+/* ---- cars & modes ---- */
+const carArt = (c: (typeof CARS)[number]) => `../../assets/art/cars/${c.art}.webp`;
+function renderRail() {
+  $('carRail').innerHTML = CARS.map((c) => {
+    const on = settings.car === c.id;
+    return `<button class="car-card${on ? ' is-on' : ''}" data-car="${c.id}" type="button" role="radio" aria-checked="${on}" aria-label="${c.name} — ${c.hp} hp, ${c.top} km/h">
+      <span class="car-thumb"><img src="${carArt(c)}" alt="" width="640" height="360" loading="eager" decoding="async"></span>
+      <span class="car-index">${c.index}</span>${c.tag ? `<span class="car-tag">${c.tag}</span>` : ''}
+      <span class="car-meta"><span class="car-name">${c.name}</span>
+        <span class="car-specs"><b>${c.hp}</b> hp<i></i><b>${c.top}</b> km/h</span></span>
+    </button>`;
+  }).join('');
+  const cur = CARS[settings.car];
+  const hint = $('carHint');
+  if (hint) hint.textContent = `${cur.name} · ${cur.hp} hp · ${cur.top} km/h`;
+}
+function renderGarage() {
+  $('carGrid').innerHTML = CARS.map((c) => {
+    const on = settings.car === c.id;
+    return `<button class="car-card car-card--full${on ? ' is-on' : ''}" data-car="${c.id}" type="button" aria-pressed="${on}" aria-label="${c.name} — ${c.hp} hp, ${c.top} km/h">
+      <span class="car-thumb"><img src="${carArt(c)}" alt="${c.name} on the Passo Volta coast road" width="640" height="360" loading="lazy" decoding="async">${c.tag ? `<span class="car-tag">${c.tag}</span>` : ''}</span>
+      <span class="car-body">
+        <span class="car-kicker">${c.index} · ${c.cls}</span>
+        <span class="car-name">${c.name}</span>
+        <span class="car-stats"><span><b>${c.hp}</b> hp</span><span><b>${c.top}</b> km/h</span></span>
+        <span class="car-desc">${c.desc}</span>
+        <span class="car-check">● On the start line</span>
+      </span>
+    </button>`;
+  }).join('');
+}
+function renderModes() {
+  document.querySelectorAll('[data-mode]').forEach((b: any) => {
+    const on = b.dataset.mode === settings.mode;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-checked', String(on));
+  });
+  const sub = $('playMode');
+  if (sub) sub.textContent = MODES[settings.mode] || MODES.drive;
+}
+function selectCar(id: number) {
+  if (!CARS.some((c) => c.id === id)) return;
+  settings.car = id;
+  saveSettings();
+  sendCarToPhone();
+  renderRail();
+  renderGarage();
+  toast(`${CARS[id].name} selected`);
+}
+function bindCars() {
   document.querySelectorAll('[data-car]').forEach((b: any) =>
-    b.addEventListener('click', () => {
-      settings.car = Number(b.dataset.car);
-      saveSettings();
-      sendCarToPhone();
-      renderCars();
-      toast(`${CARS[settings.car].name} selected`);
-    }),
+    b.addEventListener('click', () => selectCar(Number(b.dataset.car))),
   );
 }
+function renderCars() {
+  renderRail();
+  renderGarage();
+  renderModes();
+  bindCars();
+}
 renderCars();
+document.querySelectorAll('[data-mode]').forEach((b: any) =>
+  b.addEventListener('click', () => {
+    const mode = b.dataset.mode as GameMode;
+    if (!(mode in MODES)) return;
+    settings.mode = mode;
+    saveSettings();
+    renderModes();
+  }),
+);
 /* ---- settings ---- */
 function syncSettingsUI() {
   const map: [string, string][] = [
@@ -171,8 +230,8 @@ const basePath = location.pathname.replace(/apps\/console\/?(index\.html)?$/, ''
 const controllerBase = `${location.origin}${basePath}apps/controller/`;
 function setPhoneStatus(c: any) {
   S.connected = c;
-  $('phoneTitle').textContent = c ? 'Phone connected' : 'Phone wheel (free)';
-  $('phoneSub').textContent = c ? 'Controller ready' : 'Optional — scan to connect';
+  $('phoneTitle').textContent = c ? 'Phone connected' : 'Phone wheel';
+  $('phoneSub').textContent = c ? 'Controller ready' : 'Free · scan to connect';
   $('phoneState').dataset.connected = String(!!c);
   syncSettingsUI();
 }
@@ -185,7 +244,7 @@ function showQR(url: any, code: any) {
   qr.addData(url);
   qr.make();
   $('qr').innerHTML = qr.createSvgTag({ cellSize: 6, margin: 8 });
-  $('pairStatus').innerHTML = 'Free controller — scan QR with your phone — <span class="warn">waiting…</span>';
+  $('pairStatus').innerHTML = '<span class="warn">Waiting for your phone…</span>';
 }
 function openPairing() {
   closePanels();
@@ -310,7 +369,7 @@ function startPeerHost() {
 function markConnected(t: any) {
   S.transport = t;
   setPhoneStatus(true);
-  $('pairStatus').innerHTML = '<span class="ok">Phone connected ✓</span>';
+  $('pairStatus').innerHTML = '<span class="ok">Phone connected — launching LIGHTNING</span>';
   $('disconnectBanner').classList.remove('show');
   if (pausedByFailsafe) {
     pausedByFailsafe = false;
@@ -328,8 +387,7 @@ function onPhoneGone() {
   pausedByFailsafe = true;
   toGame({ type: 'auto-pause' });
   if (S.gameOpen) $('disconnectBanner').classList.add('show');
-  $('pairStatus').innerHTML =
-    '<span class="warn">Phone disconnected — reconnect from the phone to resume.</span>';
+  $('pairStatus').innerHTML = '<span class="warn">Phone disconnected — reconnect it to keep steering.</span>';
 }
 function toGame(m: any) {
   $('gameFrame').contentWindow?.postMessage({ lightning: 1, ...m }, '*');
@@ -407,6 +465,20 @@ function seedPrefs() {
 }
 /* ---- launch / close ---- */
 let loadStageTimer: any = null;
+let tipTimer: any = null;
+const LOAD_TIPS = [
+  'Press R to repair damage.',
+  'C changes camera.',
+  'Space is the handbrake.',
+  'Esc opens the menu.',
+  'Hold W before the lights drop.',
+];
+let tipIdx = 0;
+function rotateTip() {
+  const el = $('loadTip');
+  if (!el) return;
+  el.textContent = LOAD_TIPS[tipIdx++ % LOAD_TIPS.length];
+}
 function launchGame() {
   if (S.gameOpen) return;
   document.body.classList.add('playing');
@@ -417,31 +489,38 @@ function launchGame() {
   closePanels();
   $('gameOverlay').classList.add('open');
   $('gameLoading').hidden = false;
+  $('loadRetry').hidden = true;
   const t0 = performance.now();
   const stages: [number, string, number][] = [
-    [0, 'Starting LIGHTNING…', 10],
-    [2500, 'Downloading the road, mountains and cars…', 30],
-    [9000, 'Building the 24 km route…', 55],
-    [20000, 'Still loading — please wait…', 75],
-    [45000, 'Very slow load — check your internet. The game will start when ready.', 88],
+    [0, 'Warming up', 8],
+    [2500, 'Downloading road, mountains and cars', 28],
+    [9000, 'Building the 24 km route', 52],
+    [20000, 'Still loading — hang tight', 72],
+    [45000, 'Slow connection — LIGHTNING starts as soon as it arrives', 86],
   ];
   clearInterval(loadStageTimer);
+  clearInterval(tipTimer);
+  rotateTip();
+  tipTimer = setInterval(rotateTip, 6000);
   loadStageTimer = setInterval(() => {
     if (S.gameReady || !S.gameOpen) { clearInterval(loadStageTimer); return; }
     const el = performance.now() - t0;
     const st = [...stages].reverse().find(([t]) => el >= t) || stages[0];
     if (!$('gameLoadMsg').dataset.fromGame) $('gameLoadMsg').textContent = st[1];
-    $('loadBar').style.width = Math.max(parseFloat($('loadBar').style.width) || 0, st[2]) + '%';
+    const pct = Math.max(parseFloat($('loadBar').style.width) || 0, st[2]);
+    $('loadBar').style.width = pct + '%';
+    $('loadPct').textContent = String(Math.round(pct));
     $('loadElapsed').textContent = Math.round(el / 1000) + 's';
   }, 500);
   $('gameLoadMsg').textContent = stages[0][1];
   delete $('gameLoadMsg').dataset.fromGame;
-  $('loadBar').style.width = '10%';
-  $('loadPct').textContent = '10';
+  $('loadBar').style.width = '8%';
+  $('loadPct').textContent = '8';
+  $('loadElapsed').textContent = '0s';
   seedPrefs();
   const f = $('gameFrame');
   f.src = `${basePath}games/lightning/index.html`;
-  f.addEventListener('load', () => toGame({ type: 'unlock-audio' }));
+  f.onload = () => toGame({ type: 'unlock-audio' });
   $('gameOverlay').requestFullscreen?.().catch(() => {});
 }
 function closeGame() {
@@ -449,13 +528,15 @@ function closeGame() {
   if (!S.gameOpen) return;
   S.gameOpen = false;
   S.gameReady = false;
+  clearInterval(loadStageTimer);
+  clearInterval(tipTimer);
   zeroInput();
   $('gameOverlay').classList.remove('open');
   $('gameFrame').src = 'about:blank';
   $('disconnectBanner').classList.remove('show');
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   cgGameplayStop(); cgMidgameAd();
-  toast('Back to LIGHTNING home. Phone stays connected — press Play to drive again.');
+  toast('Back home — your phone stays connected.');
 }
 function startGameDownload() {
   try { navigator.storage?.persist?.(); } catch {}
@@ -502,6 +583,12 @@ addEventListener('message', (ev: any) => {
     setTimeout(() => { $('gameLoading').hidden = true; }, 350);
     cgLoadingFinished(); cgGameplayStart();
     try { $('gameFrame').focus(); $('gameFrame').contentWindow?.focus(); } catch {}
+    // Homepage mode picker: free drive needs nothing; race / time trial use the
+    // game's own menu flow through the bridge (same path as a player click).
+    if (settings.mode !== 'drive') {
+      const mode = settings.mode;
+      setTimeout(() => { if (S.gameOpen && S.gameReady) toGame({ type: 'start-mode', mode }); }, 700);
+    }
   }
   if (m.type === 'game-status') { S.menuOpen = m.menuOpen; S.perf = m; }
 });
@@ -530,28 +617,39 @@ navigator.serviceWorker?.addEventListener?.('message', (e: any) => {
       ? Math.round((e.data.doneBytes / e.data.totalBytes) * 100)
       : Math.round((e.data.done / e.data.total) * 100);
     const rb = $('downloadRetry');
-    if (e.data.failed > 0 && !e.data.complete && (e.data.attempted ?? 0) >= e.data.total) {
+    const lr = $('loadRetry');
+    const failed = e.data.failed > 0 && !e.data.complete && (e.data.attempted ?? 0) >= e.data.total;
+    if (failed) {
       if (rb) rb.hidden = false;
-      consoleStatus(`Download incomplete — ${e.data.failed} file(s) failed. Tap Retry download.`);
-      if (S.gameOpen && !S.gameReady)
-        $('gameLoadMsg').textContent = 'Download incomplete — check internet, then Retry download from the pairing screen.';
+      if (lr) lr.hidden = false;
+      consoleStatus('<span class="warn">Download incomplete — tap Retry.</span>');
+      if (S.gameOpen && !S.gameReady) $('gameLoadMsg').textContent = 'Download incomplete — check your connection';
     } else {
       if (rb && e.data.complete) rb.hidden = true;
+      if (lr && e.data.complete) lr.hidden = true;
       if (!S.gameOpen)
-        consoleStatus(e.data.complete ? 'LIGHTNING ready ✓ — scan QR with your phone' : `Downloading LIGHTNING… ${pct}%${mb} — scan QR with your phone`);
+        consoleStatus(
+          e.data.complete
+            ? '<span class="ok">LIGHTNING ready — scan the QR with your phone</span>'
+            : `<span class="warn">Preparing LIGHTNING… ${pct}%${mb}</span>`,
+        );
       if (S.gameOpen && !S.gameReady) {
         $('loadBar').style.width = Math.max(parseFloat($('loadBar').style.width) || 0, Math.min(92, pct)) + '%';
         $('loadPct').textContent = String(Math.min(92, pct));
         if (!$('gameLoadMsg').dataset.fromGame)
-          $('gameLoadMsg').textContent = e.data.complete ? 'Downloaded ✓ — starting LIGHTNING…' : `Downloading LIGHTNING… ${pct}%${mb}`;
+          $('gameLoadMsg').textContent = e.data.complete ? 'Ready — dropping you on the coast road' : `Downloading the route… ${pct}%${mb}`;
       }
     }
   }
 });
 $('playBtn').addEventListener('click', playInstant);
 $('phoneBtn')?.addEventListener('click', openPairing);
+$('phoneState')?.addEventListener('click', openPairing);
 $('pairCancel').addEventListener('click', () => $('pairOverlay').classList.remove('open'));
-$('downloadRetry').onclick = () => startGameDownload();
+$('pairClose')?.addEventListener('click', () => $('pairOverlay').classList.remove('open'));
+$('downloadRetry') && ($('downloadRetry').onclick = () => startGameDownload());
+$('loadRetry') && ($('loadRetry').onclick = () => startGameDownload());
+$('loadCancel')?.addEventListener('click', closeGame);
 addEventListener('contextmenu', (e: any) => { if (S.gameOpen) e.preventDefault(); }, { capture: true });
 
 /* ---- Instant play (keyboard/touch) + free phone controller option ---- */

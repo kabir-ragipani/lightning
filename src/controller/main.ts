@@ -337,8 +337,66 @@ let tiltMode = false,
   wheelDeg = 0,
   springing = false;
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+
+/* ---- player preferences: saved on this phone, applied instantly ---- */
+type CtrlCfg = { steer: number; pedal: number; size: 's' | 'm' | 'l'; hand: 'left' | 'right'; tilt: boolean };
+const CFG_KEY = 'lightning:controller';
+const DEFAULT_CFG: CtrlCfg = { steer: 1, pedal: 1, size: 'm', hand: 'right', tilt: false };
+function loadCfg(): CtrlCfg {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CFG_KEY) || '{}');
+    const steer = Number(raw.steer), pedal = Number(raw.pedal);
+    return {
+      steer: steer >= 0.5 && steer <= 1.5 ? steer : 1,
+      pedal: pedal >= 0.5 && pedal <= 1.5 ? pedal : 1,
+      size: ['s', 'm', 'l'].includes(raw.size) ? raw.size : 'm',
+      hand: ['left', 'right'].includes(raw.hand) ? raw.hand : 'right',
+      tilt: raw.tilt === true,
+    };
+  } catch {
+    return { ...DEFAULT_CFG };
+  }
+}
+let cfg: CtrlCfg = loadCfg();
+function saveCfg() {
+  try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch {}
+}
+function syncTiltUI() {
+  const chip = $('tiltChip');
+  if (chip) {
+    chip.classList.toggle('on', tiltMode);
+    chip.setAttribute('aria-pressed', String(tiltMode));
+    chip.setAttribute('aria-checked', String(tiltMode));
+  }
+  $('ctrl')?.setAttribute('data-tilt', tiltMode ? 'on' : 'off');
+  $('tuneTilt')?.setAttribute('aria-pressed', String(tiltMode));
+  $('tuneDrag')?.setAttribute('aria-pressed', String(!tiltMode));
+  const v = $('steerModeVal');
+  if (v) v.textContent = tiltMode ? 'Tilt phone' : 'Drag wheel';
+}
+function applyCfg() {
+  const ctrl = $('ctrl');
+  ctrl?.setAttribute('data-hand', cfg.hand);
+  ctrl?.setAttribute('data-pedal-size', cfg.size);
+  for (const [id, val] of [['tuneSteer', cfg.steer], ['tunePedal', cfg.pedal]] as const) {
+    const el = $(id) as HTMLInputElement | null;
+    if (!el) continue;
+    el.value = String(Math.round(val * 100));
+    el.style.setProperty('--p', (((val - 0.5) / 1) * 100).toFixed(1) + '%');
+  }
+  const sv = $('steerVal'), pv = $('pedalVal');
+  if (sv) sv.textContent = cfg.steer.toFixed(2) + '×';
+  if (pv) pv.textContent = cfg.pedal.toFixed(2) + '×';
+  document.querySelectorAll('.tune-opt[data-hand]').forEach((b: any) => b.setAttribute('aria-pressed', String(b.dataset.hand === cfg.hand)));
+  document.querySelectorAll('.tune-opt[data-size]').forEach((b: any) => b.setAttribute('aria-pressed', String(b.dataset.size === cfg.size)));
+  const hv = $('handVal'), zv = $('sizeVal');
+  if (hv) hv.textContent = cfg.hand === 'left' ? 'Wheel right' : 'Wheel left';
+  if (zv) zv.textContent = cfg.size === 's' ? 'Small' : cfg.size === 'l' ? 'Large' : 'Medium';
+  syncTiltUI();
+}
 function applySteer() {
-  cur.steer = steerFromWheelDeg(wheelDeg);
+  // Untouched wheel is exactly 0; sensitivity scales toward full lock.
+  cur.steer = clamp(steerFromWheelDeg(wheelDeg) * cfg.steer, -1, 1);
   markDirty();
 }
 function setSteer(v: any) {
@@ -388,33 +446,37 @@ const wheelEnd = (e: any) => {
 };
 wheelEl.addEventListener('pointerup', wheelEnd);
 wheelEl.addEventListener('pointercancel', wheelEnd);
-$('tiltChip').onclick = async () => {
-  if (tiltMode) {
-    tiltMode = false;
-    $('tiltChip').classList.remove('on');
-    $('tiltChip').setAttribute('aria-pressed', 'false');
-    $('tiltChip').setAttribute('aria-checked', 'false');
-    $('ctrl')?.setAttribute('data-tilt', 'off');
-    setSteer(0);
-    return;
-  }
-  if (typeof DeviceOrientationEvent !== 'undefined' && (DeviceOrientationEvent as any).requestPermission) {
-    try {
-      if ((await (DeviceOrientationEvent as any).requestPermission()) !== 'granted')
-        return toast('Tilt permission denied');
-    } catch {
-      return;
+async function setTilt(on: boolean, ask = true) {
+  if (on === tiltMode) { syncTiltUI(); return; }
+  if (on) {
+    if (ask && typeof DeviceOrientationEvent !== 'undefined' && (DeviceOrientationEvent as any).requestPermission) {
+      try {
+        if ((await (DeviceOrientationEvent as any).requestPermission()) !== 'granted') {
+          toast('Tilt permission denied');
+          syncTiltUI();
+          return;
+        }
+      } catch {
+        syncTiltUI();
+        return;
+      }
     }
+    tiltMode = true;
+    tiltCenter = null;
+  } else {
+    tiltMode = false;
+    setSteer(0);
   }
-  tiltMode = true;
-  tiltCenter = null;
-  $('tiltChip').classList.add('on');
-  $('tiltChip').setAttribute('aria-pressed', 'true');
-  $('tiltChip').setAttribute('aria-checked', 'true');
-  $('ctrl')?.setAttribute('data-tilt', 'on');
-  toast('Tilt steering on — hold phone like a wheel');
-  fullscreenOnce();
-};
+  cfg.tilt = tiltMode;
+  saveCfg();
+  syncTiltUI();
+  if (tiltMode) {
+    if (ask) toast('Tilt steering on — hold phone like a wheel');
+    fullscreenOnce();
+  }
+}
+$('tiltChip').onclick = () => setTilt(!tiltMode);
+$('tiltChip').addEventListener('pointerdown', (e: any) => e.stopPropagation());
 addEventListener('deviceorientation', (e: any) => {
   if (!tiltMode) return;
   const angle = screen.orientation?.angle ?? 0;
@@ -427,7 +489,7 @@ addEventListener('deviceorientation', (e: any) => {
 function pedal(el: any, key: any) {
   let pid: any = null;
   const set = (v: number) => {
-    (cur as any)[key] = clamp(v, 0, 1);
+    (cur as any)[key] = clamp(v * cfg.pedal, 0, 1);
     markDirty();
   };
   const fromEvent = (e: any) => {
@@ -556,6 +618,80 @@ document.addEventListener('visibilitychange', () => {
 addEventListener('contextmenu', (e: any) => e.preventDefault(), { capture: true });
 addEventListener('dragstart', (e: any) => e.preventDefault(), { capture: true });
 addEventListener('selectstart', (e: any) => e.preventDefault(), { capture: true });
+/* ---- controller setup sheet ---- */
+const tuneSheet = $('tuneSheet');
+function openTune() {
+  closePanel();
+  applyCfg();
+  tuneSheet.classList.add('open');
+  tuneSheet.setAttribute('aria-hidden', 'false');
+  $('tuneBtn').setAttribute('aria-expanded', 'true');
+}
+function closeTune() {
+  tuneSheet.classList.remove('open');
+  tuneSheet.setAttribute('aria-hidden', 'true');
+  $('tuneBtn').setAttribute('aria-expanded', 'false');
+}
+$('tuneBtn').addEventListener('pointerdown', (e: any) => {
+  e.preventDefault();
+  tuneSheet.classList.contains('open') ? closeTune() : openTune();
+  fullscreenOnce();
+});
+$('tuneBackdrop').addEventListener('pointerdown', closeTune);
+$('tuneClose').addEventListener('pointerdown', (e: any) => {
+  e.preventDefault();
+  closeTune();
+});
+$('tuneSteer').addEventListener('input', (e: any) => {
+  cfg.steer = clamp(Number(e.target.value) / 100, 0.5, 1.5);
+  saveCfg();
+  applyCfg();
+});
+$('tunePedal').addEventListener('input', (e: any) => {
+  cfg.pedal = clamp(Number(e.target.value) / 100, 0.5, 1.5);
+  saveCfg();
+  applyCfg();
+});
+$('tuneDrag').addEventListener('click', () => setTilt(false));
+$('tuneTilt').addEventListener('click', () => setTilt(true));
+document.querySelectorAll('.tune-opt[data-hand]').forEach((b: any) =>
+  b.addEventListener('click', () => {
+    cfg.hand = b.dataset.hand === 'left' ? 'left' : 'right';
+    saveCfg();
+    applyCfg();
+    navigator.vibrate?.(6);
+  }),
+);
+document.querySelectorAll('.tune-opt[data-size]').forEach((b: any) =>
+  b.addEventListener('click', () => {
+    cfg.size = b.dataset.size === 'l' ? 'l' : b.dataset.size === 's' ? 's' : 'm';
+    saveCfg();
+    applyCfg();
+    navigator.vibrate?.(6);
+  }),
+);
+$('tuneReset').addEventListener('click', () => {
+  cfg = { ...DEFAULT_CFG };
+  saveCfg();
+  setTilt(false);
+  applyCfg();
+  toast('Controller setup reset');
+});
+applyCfg();
+if (cfg.tilt) {
+  const needsAsk = typeof DeviceOrientationEvent !== 'undefined' && (DeviceOrientationEvent as any).requestPermission;
+  if (!needsAsk) setTilt(true, false);
+  else {
+    // iOS only grants motion access from a gesture: ask on the first touch.
+    const askOnce = () => {
+      removeEventListener('pointerdown', askOnce, true);
+      if (cfg.tilt) setTilt(true, true);
+    };
+    addEventListener('pointerdown', askOnce, true);
+  }
+}
+Object.defineProperty(window.__lightningCtrl, 'cfg', { get: () => cfg });
+
 window.__setInput = (steer, thr, brk) => {
   setSteer(steer);
   setThrottle(thr);

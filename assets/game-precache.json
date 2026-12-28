@@ -2,6 +2,7 @@
  "files": [
   "games/lightning/assets/index-CobbB2bV.js",
   "games/lightning/assets/index-K8qx86WQ.css",
+  "games/lightning/assets/lightning-ui.css",
   "games/lightning/index.html",
   "games/lightning/LICENSE",
   "games/lightning/models/0-lite.car",
