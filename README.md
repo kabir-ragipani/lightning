@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/logo/lightning-logo.webp" width="120" alt="LIGHTNING emblem"></p>
 
 <h1 align="center">LIGHTNING</h1>
-<p align="center"><b>Lonavala Pass. McQueen 95. Own the road.</b><br>
+<p align="center"><b>Passo Volta. McQueen 95. Own the road.</b><br>
 Your laptop is the console. Your phone is the controller.</p>
 
 <p align="center">
@@ -11,8 +11,8 @@ Your laptop is the console. Your phone is the controller.</p>
 ![LIGHTNING homepage](docs/homepage.jpg)
 
 LIGHTNING is a premium browser racing game presented for the GPT 6.3 Astra
-Arcade Challenge. A 24 km Indian route — Udaipur, Coonoor, Varanasi,
-Satara, Nandi Pass and Puri Coast to Calicut — four premium cars
+Arcade Challenge. A 24 km mountain route — Laco Seren, Bosco Pino, Villanova,
+Seren Vale, Passo Nord and Riva Seren to Capo Volta — four premium cars
 (including the red **McQUEEN 95**, fastest in the game), live NPC
 traffic, and rival racers Lightning McQueen, Jackson Storm, Cruz
 Ramirez, Chick Hicks and Doc Hudson — driven from your phone like a
@@ -41,9 +41,9 @@ real steering wheel. No app, no account, no install.
   **McQUEEN 95** (790 hp red stock car, lightning-bolt livery, 95
   roundels, red rims, fastest at 362 km/h with extra-smooth handling),
   selectable in the garage before you drive.
-- **Indian route & racers** — Lonavala Pass through Udaipur, Coonoor,
-  Varanasi, Satara, Nandi Pass and Puri Coast to Calicut; Indian shop,
-  tunnel and bridge signs; Lonavala Grand Prix + Coorg Hill Climb
+- **Fictional route & racers** — Passo Volta through Laco Seren, Bosco Pino,
+  Villanova, Seren Vale, Passo Nord and Riva Seren to Capo Volta; local shop,
+  tunnel and bridge signs; Volta Grand Prix + Passo Nord Climb
   against Cars-character rivals (Mater steps in when you drive McQueen).
 - **NPC traffic** — realistic traffic vehicles on the route, with
   Off / Low / Medium / High density in Settings.

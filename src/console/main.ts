@@ -9,7 +9,7 @@ import { decodeState } from '../shared/protocol';
 import { ICE_CONFIG } from '../shared/ice';
 import { Relay, relayTopic } from '../shared/relay';
 const $ = (id: string): any => document.getElementById(id);
-const VERSION = '2026-12-28.2';
+const VERSION = '2026-12-28.3';
 // 4 selectable cars (0-2 originals + 3 McQUEEN 95); models 3-5 lite are NPC traffic.
 const CARS = [
   { id: 0, name: 'VOLT GT', cls: 'Twin-turbo flat six · 518 hp', desc: 'Balanced and confident — the perfect first drive up the mountain. Top speed 305 km/h.' },

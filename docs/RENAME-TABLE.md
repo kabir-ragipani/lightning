@@ -89,3 +89,17 @@ LIGHTNING plate kept, red rims), 790 hp, top speed 362 km/h, own
 physics (corner 13.4, grip 1.26, brakes .74, lock .462, delivery .055,
 gears to 368). Character names/livery are Disney/Pixar IP — text names
 and original livery only, no Disney/Rust-eze logos or movie art.
+
+## 2026-12-28.3 — fictional places (Kabir correction, supersedes .2 names)
+
+Kabir: no real Indian city names — the map does not match those places.
+Unique invented names matching each location type, all drawable in the
+road-sign glyph set: route **Passo Volta**; lake **Laco Seren**; pine
+forest **Bosco Pino**; old town **Villanova**; valley **Seren Vale**;
+high pass **Passo Nord**; coast **Riva Seren**; finish cape
+**Capo Volta**; fort town **Castel Volt**. Events: **Volta Grand Prix**,
+**Passo Nord Climb**. Shop/tunnel/bridge/lighthouse sign art repainted
+with neutral fictional names (Seren Bakery, Volta Diner, Coffee Bar,
+today's menu, CAFE/DINER roundels, Passo Volta tunnel, Laco Seren
+Bridge, Capo Volta lighthouse). Zero real Indian city names visible.
+McQueen racers + McQUEEN 95 car unchanged.

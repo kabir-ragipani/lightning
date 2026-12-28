@@ -1,12 +1,12 @@
 {
  "game": "lightning",
- "version": "0ae98e462775",
- "totalBytes": 96975887,
+ "version": "180caa5437ef",
+ "totalBytes": 96941391,
  "files": [
   {
    "url": "games/lightning/assets/index-CobbB2bV.js",
-   "bytes": 1874984,
-   "sha256": "1b2551bac7d62f3de6c121641d28c78b050c39494e21396ea620d04a950941ac"
+   "bytes": 1875071,
+   "sha256": "fe1dddd1d78a1568ca52d334bd07fe70fe8cb9f4acf0937ab4f7585d2c3effaf"
   },
   {
    "url": "games/lightning/assets/index-K8qx86WQ.css",
@@ -15,8 +15,8 @@
   },
   {
    "url": "games/lightning/index.html",
-   "bytes": 1906,
-   "sha256": "3e1484eb42c71a3df1077d4b162f605be9e22c2ed5f7c4c3ff8dc380df95980d"
+   "bytes": 1913,
+   "sha256": "898df71192564a74822797a95dcadf1e85658c889227b6e656dd630af89b2acd"
   },
   {
    "url": "games/lightning/LICENSE",
@@ -295,8 +295,8 @@
   },
   {
    "url": "games/lightning/surface/bridges.webp",
-   "bytes": 752974,
-   "sha256": "ab10533fd51a3a931c8ec49e4da9f5d83e133a42a588c89b60868b8b053de8db"
+   "bytes": 740546,
+   "sha256": "adb663c746e2e4387858371faf568ddbdde941c7ebd0f1ddb0af9a950ddfc4fe"
   },
   {
    "url": "games/lightning/surface/chip.png",
@@ -345,8 +345,8 @@
   },
   {
    "url": "games/lightning/surface/stella.webp",
-   "bytes": 1314136,
-   "sha256": "dd5def703bd4a2cef5f8f9533cf2ada6f06f76087caf2f6688f4e8b2df2c1e19"
+   "bytes": 1313092,
+   "sha256": "f6a6fb664e32ca7cefc08ecf547813c1f92d2e4513a85328db1299475d5c3925"
   },
   {
    "url": "games/lightning/surface/tramonto.webp",
@@ -360,13 +360,13 @@
   },
   {
    "url": "games/lightning/surface/tunnels.webp",
-   "bytes": 1097484,
-   "sha256": "efb98a0f5a016f3fdec080a748abd806d71ddde743331692e41a10c77b9b171d"
+   "bytes": 1084954,
+   "sha256": "d1a9fd2bb8ee2163b3cc3912dec888260a846b545200b07f153d173343cb5ede"
   },
   {
    "url": "games/lightning/surface/villages.webp",
-   "bytes": 2967754,
-   "sha256": "f0d6d9400214f244a9f41ed6a8913b46e5c4ced4016ea030e4708c89467d00d0"
+   "bytes": 2959166,
+   "sha256": "8f685865ef50c897cb21561750057f962f782c13a71dd06b426a7de9771902ee"
   },
   {
    "url": "games/lightning/surface/weather.png",
