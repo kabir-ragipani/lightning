@@ -1,17 +1,17 @@
 {
  "game": "lightning",
- "version": "8eab6dbb9de4",
- "totalBytes": 95217786,
+ "version": "d15e91eb3ef7",
+ "totalBytes": 95220162,
  "files": [
   {
    "url": "games/lightning/assets/index-CobbB2bV.js",
-   "bytes": 1870583,
-   "sha256": "16b96f1d275914405f66cb7334833439d58555e8ae812f474245cbb793333416"
+   "bytes": 1870166,
+   "sha256": "8fa3885f3119d15c467ad18242c57ed102162b1df296a5226b6bdcb40d30f93a"
   },
   {
    "url": "games/lightning/assets/index-K8qx86WQ.css",
-   "bytes": 48286,
-   "sha256": "7335a0f0a90d5f92a01c6ae728967daf9fe9c412e6dbfa4e99538c47fa8de48d"
+   "bytes": 51079,
+   "sha256": "c2fe1467d6beae280c6ecbc47f47e4dcda7ce8752c3525db7bf379fbf8208960"
   },
   {
    "url": "games/lightning/index.html",

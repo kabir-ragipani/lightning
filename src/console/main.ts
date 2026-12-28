@@ -9,7 +9,7 @@ import { decodeState } from '../shared/protocol';
 import { ICE_CONFIG } from '../shared/ice';
 import { Relay, relayTopic } from '../shared/relay';
 const $ = (id: string): any => document.getElementById(id);
-const VERSION = '2026-12-27.2';
+const VERSION = '2026-12-28.1';
 // The game has 3 selectable cars (models 0-2); models 3-5 are NPC traffic.
 const CARS = [
   { id: 0, name: 'VOLT GT', cls: 'Twin-turbo flat six · 518 hp', desc: 'Balanced and confident — the perfect first drive up the mountain. Top speed 305 km/h.' },
